@@ -23,7 +23,676 @@
       "featured": true,
       "cover": null,
       "preview": "/assets/images/acs.png",
-      "coverUrl": "https://pubs.acs.org/toc/aelccp/8/5"
+      "coverUrl": "https://pubs.acs.org/toc/aelccp/8/5",
+      "volume": "8",
+      "issue": "5",
+      "pages": "2201-2213",
+      "impactFactor": 19.3,
+      "jcrPercentile": 96.67,
+      "issn": "2380-8195",
+      "publisher": "AMER CHEMICAL SOC",
+      "leadAuthors": [
+        "Sang-Hoon You"
+      ],
+      "correspondingAuthors": [
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Enhancement of the Hydrogen Oxidation Reaction in Alkaline Media via a Bi-functional Effect Using Tantalum as an Oxophilic Agent on NiMo/C",
+      "authors": [
+        "Sang-Hoon You",
+        "Hyejin Lee",
+        "Eunji Ahn",
+        "Kyu-Su Kim",
+        "Byung-Jo Lee",
+        "Dongwon Shin",
+        "Vinod K. Paidi",
+        "Donghwa Lee",
+        "Byungchan Bae",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ],
+      "journal": "ACS Catalysis",
+      "year": 2023,
+      "date": "2023-05-03",
+      "doi": "10.1021/acscatal.2c05816",
+      "featured": false,
+      "volume": "13",
+      "issue": "10",
+      "pages": "6813-6822",
+      "impactFactor": 11.7,
+      "jcrPercentile": 89.61,
+      "issn": "2155-5435",
+      "publisher": "AMER CHEMICAL SOC",
+      "leadAuthors": [
+        "Sang-Hoon You",
+        "Hyejin Lee",
+        "Eunji Ahn"
+      ],
+      "correspondingAuthors": [
+        "Donghwa Lee",
+        "Byungchan Bae",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Enhancing durability of automotive fuel cells via selective electrical conductivity induced by tungsten oxide layer coated directly on membrane electrode assembly",
+      "authors": [
+        "Sang-Hoon You",
+        "Sang-Mun Jung",
+        "Jinheon Park",
+        "Jaerim Kim",
+        "Jong Kyu Kim",
+        "Junwoo Son",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Science Advances",
+      "year": 2023,
+      "date": "2023-09-29",
+      "doi": "10.1126/sciadv.adi5696",
+      "featured": false,
+      "volume": "9",
+      "issue": "39",
+      "pages": "1-11",
+      "impactFactor": 11.7,
+      "jcrPercentile": 92.2,
+      "issn": "2375-2548",
+      "publisher": "AMER ASSOC ADVANCEMENT SCIENCE",
+      "leadAuthors": [
+        "Sang-Hoon You"
+      ],
+      "correspondingAuthors": [
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Optimizing the Atomic Structure of Ruthenium Deposited on Pt/C Cathode Catalysts to Enhance Durability of Automotive Fuel Cell",
+      "authors": [
+        "Sang-Hoon You",
+        "Wooseok Lee",
+        "Ho Yeon Jang",
+        "Kyu-Su Kim",
+        "Jinwoo Baek",
+        "Gogwon Choe",
+        "Sang Gu Ji",
+        "Vinod K Paidi",
+        "Chang Hyuck Choi",
+        "Seoin Back",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Applied Catalysis B: Environment and Energy",
+      "year": 2024,
+      "date": "2024-12-15",
+      "doi": "10.1016/j.apcatb.2024.124486",
+      "featured": false,
+      "volume": "359",
+      "pages": "1-13",
+      "impactFactor": 21.1,
+      "jcrPercentile": 99.4,
+      "issn": "0926-3373",
+      "publisher": "ELSEVIER",
+      "leadAuthors": [
+        "Sang-Hoon You"
+      ],
+      "correspondingAuthors": [
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Intrinsic reversibility in Ir-based electrocatalysts via dynamic segregated-surface reconstruction",
+      "authors": [
+        "Sang-Hoon You",
+        "Hyeonjung Jung",
+        "Kyu-Su Kim",
+        "Jinwoo Baek",
+        "Gogwon Choe",
+        "Jaekyung Yi",
+        "Sang-Mun Jung",
+        "Ki-Jeong Kim",
+        "Sarah S. Park",
+        "Jeong Woo Han",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Energy & Environmental Science",
+      "year": 2026,
+      "date": "2026-02-17",
+      "doi": "10.1039/d5ee05899f",
+      "featured": false,
+      "volume": "19",
+      "issue": "6",
+      "pages": "1-17",
+      "impactFactor": 31,
+      "jcrPercentile": 99.6,
+      "issn": "1754-5692",
+      "publisher": "ROYAL SOCIETY OF CHEMISTRY",
+      "leadAuthors": [
+        "Sang-Hoon You",
+        "Hyeonjung Jung"
+      ],
+      "correspondingAuthors": [
+        "Jeong Woo Han",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Asymmetric Ni single-atom sites from bio-MOF-1 enable spin-state modulation for highly efficient CO2 electroreduction",
+      "authors": [
+        "Yechan Lee",
+        "Byoung Joon Park",
+        "Sang-Hoon You",
+        "Chulwan Lim",
+        "Kyuri Cho",
+        "Doheon Lee",
+        "Changshin Jo",
+        "Wooyul Kim",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim",
+        "Hyung-Suk Oh",
+        "Jeong Woo Han"
+      ],
+      "journal": "Nano Energy",
+      "year": 2026,
+      "date": "2026-03-12",
+      "doi": "10.1016/j.nanoen.2026.111880",
+      "featured": false,
+      "volume": "152",
+      "pages": "1-13",
+      "impactFactor": 17.1,
+      "jcrPercentile": 94.9,
+      "issn": "2211-2855",
+      "publisher": "ELSEVIER",
+      "leadAuthors": [
+        "Yechan Lee",
+        "Byoung Joon Park",
+        "Sang-Hoon You"
+      ],
+      "correspondingAuthors": [
+        "Hyung-Suk Oh",
+        "Jeong Woo Han"
+      ]
+    },
+    {
+      "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
+      "authors": [
+        "Jun-Hyuk Kim",
+        "Su-Won Yun",
+        "Kyubin Shim",
+        "Sang-Hoon You",
+        "Sang-Mun Jung",
+        "Hyojin Kweon",
+        "Sang Hoon Joo",
+        "Young Hoon Moon",
+        "Yong-Tae Kim"
+      ],
+      "journal": "ACS Applied Energy Materials",
+      "year": 2020,
+      "date": "2019-12-24",
+      "doi": "10.1021/acsaem.9b01874",
+      "featured": false,
+      "volume": "3",
+      "issue": "2",
+      "pages": "1423-1428",
+      "impactFactor": 6.024,
+      "jcrPercentile": 75.3,
+      "issn": "2574-0962",
+      "publisher": "AMER CHEMICAL SOC",
+      "leadAuthors": [
+        "Jun-Hyuk Kim",
+        "Su-Won Yun",
+        "Kyubin Shim"
+      ],
+      "correspondingAuthors": [
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Selective electrocatalysis imparted by metal–insulator transition for durability enhancement of automotive fuel cells",
+      "authors": [
+        "Sang-Mun Jung",
+        "Su-Won Yun",
+        "Jun-Hyuk Kim",
+        "Sang-Hoon You",
+        "Jinheon Park",
+        "Seonggyu Lee",
+        "Seo Hyoung Chang",
+        "Seung Chul Chae",
+        "Sang Hoon Joo",
+        "Yousung Jung",
+        "Jinwoo Lee",
+        "Junwoo Son",
+        "Joshua Snyder",
+        "Vojislav Stamenkovic",
+        "Nenad M. Markovic",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Nature Catalysis",
+      "year": 2020,
+      "date": "2020-08-14",
+      "doi": "10.1038/s41929-020-0475-4",
+      "featured": false,
+      "volume": "3",
+      "issue": "8",
+      "pages": "639-648",
+      "impactFactor": 41.813,
+      "jcrPercentile": 98.51,
+      "issn": "2520-1158",
+      "publisher": "NATURE PORTFOLIO",
+      "leadAuthors": [
+        "Sang-Mun Jung",
+        "Su-Won Yun",
+        "Jun-Hyuk Kim"
+      ],
+      "correspondingAuthors": [
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Extremely fast electrochromic supercapacitors based on mesoporous WO3 prepared by an evaporation-induced self-assembly",
+      "authors": [
+        "Keon-Woo Kim",
+        "Tae Yong Yun",
+        "Sang-Hoon You",
+        "Xiaowu Tang",
+        "Jaeyong Lee",
+        "Yeseong Seo",
+        "Yong-Tae Kim",
+        "Se Hyun Kim",
+        "Hong Chul Moon",
+        "Jin Kon Kim"
+      ],
+      "journal": "NPG Asia Materials",
+      "year": 2020,
+      "date": "2020-12-23",
+      "doi": "10.1038/s41427-020-00257-w",
+      "featured": false,
+      "volume": "12",
+      "issue": "1",
+      "pages": "1-10",
+      "impactFactor": 10.481,
+      "jcrPercentile": 88.93,
+      "issn": "1884-4049",
+      "publisher": "NATURE PORTFOLIO",
+      "leadAuthors": [
+        "Keon-Woo Kim"
+      ],
+      "correspondingAuthors": [
+        "Se Hyun Kim",
+        "Hong Chul Moon",
+        "Jin Kon Kim"
+      ]
+    },
+    {
+      "title": "Highly Active Electrocatalyst based on Ultra-low Loading of Ruthenium Supported on Titanium Carbide for Alkaline Hydrogen Evolution Reaction",
+      "authors": [
+        "Junghwan Kim",
+        "Sang-Mun Jung",
+        "Kyu-Su Kim",
+        "Sang-Hoon You",
+        "Byung-Jo Lee",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Journal of Electrochemical Science and Technology",
+      "year": 2022,
+      "date": "2022-09-14",
+      "doi": "10.33961/jecst.2022.00178",
+      "featured": false,
+      "volume": "13",
+      "issue": "4",
+      "pages": "417-423",
+      "impactFactor": 3.7,
+      "jcrPercentile": 32.14,
+      "issn": "2093-8551",
+      "publisher": "KOREAN ELECTROCHEMICAL SOC",
+      "leadAuthors": [
+        "Junghwan Kim",
+        "Sang-Mun Jung"
+      ],
+      "correspondingAuthors": [
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Enhanced Activity and Selectivity for Electrochemical CO2 Reduction through Water Activation by Oxophilic Metal Deposited on Ag",
+      "authors": [
+        "Noho Lee",
+        "Ho Yeon Jang",
+        "Kyubin Shim",
+        "Sang-Mun Jung",
+        "Jinhyeon Lee",
+        "Sang-Hoon You",
+        "Hye Su Kang",
+        "Jong Kyu Kim",
+        "Seoin Back",
+        "Yong-Tae Kim"
+      ],
+      "journal": "ACS Applied Energy Materials",
+      "year": 2023,
+      "date": "2023-04-24",
+      "doi": "10.1021/acsaem.3c00530",
+      "featured": false,
+      "volume": "6",
+      "issue": "8",
+      "pages": "4413-4421",
+      "impactFactor": 5.5,
+      "jcrPercentile": 72.75,
+      "issn": "2574-0962",
+      "publisher": "AMER CHEMICAL SOC",
+      "leadAuthors": [
+        "Noho Lee",
+        "Ho Yeon Jang",
+        "Kyubin Shim",
+        "Sang-Mun Jung"
+      ],
+      "correspondingAuthors": [
+        "Jong Kyu Kim",
+        "Seoin Back",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Fast Electron Transfers of Non-Noble-Metal Tungsten Carbide Electrodes for Aqueous Thermo-Electrochemical Cells in Neutral Media",
+      "authors": [
+        "Sang-Mun Jung",
+        "Jinhyeon Lee",
+        "Jaesub Kwon",
+        "Byung-Jo Lee",
+        "Seung-Yeon Kang",
+        "Kyu-Su Kim",
+        "Sang-Hoon You",
+        "Young Jin Lim",
+        "Sung Gu Kang",
+        "Yong-Tae Kim"
+      ],
+      "journal": "ACS Applied Energy Materials",
+      "year": 2023,
+      "date": "2023-06-12",
+      "doi": "10.1021/acsaem.3c00990",
+      "featured": false,
+      "volume": "6",
+      "issue": "12",
+      "pages": "6797-6806",
+      "impactFactor": 5.5,
+      "jcrPercentile": 72.75,
+      "issn": "2574-0962",
+      "publisher": "AMER CHEMICAL SOC",
+      "leadAuthors": [
+        "Sang-Mun Jung",
+        "Jinhyeon Lee"
+      ],
+      "correspondingAuthors": [
+        "Sung Gu Kang",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Tailoring local structures of atomically dispersed copper sites for highly selective CO2 electroreduction",
+      "authors": [
+        "Kyung-Jong Noh",
+        "Byoung Joon Park",
+        "Ying Wang",
+        "Yejung Choi",
+        "Sang-Hoon You",
+        "Yong-Tae Kim",
+        "Kug-Seung Lee",
+        "Jeong Woo Han"
+      ],
+      "journal": "Carbon Energy",
+      "year": 2024,
+      "date": "2023-08-08",
+      "doi": "10.1002/cey2.419",
+      "featured": false,
+      "volume": "6",
+      "issue": "4",
+      "pages": "1-12",
+      "impactFactor": 19.5,
+      "jcrPercentile": 95.33,
+      "issn": "2637-9368",
+      "publisher": "WILEY",
+      "leadAuthors": [
+        "Kyung-Jong Noh",
+        "Byoung Joon Park"
+      ],
+      "correspondingAuthors": [
+        "Kug-Seung Lee",
+        "Jeong Woo Han"
+      ]
+    },
+    {
+      "title": "Balancing Layered Ordering and Lattice Oxygen Stability for Electrochemically Stable High-Nickel Layered Cathode for Lithium-ion Batteries",
+      "authors": [
+        "Gogwon Choe",
+        "Eunseong Choi",
+        "Yiseul Yoo",
+        "Kyung Yoon Chung",
+        "Hee-Dae Lim",
+        "Jaesub Kwon",
+        "Jaeik Kwak",
+        "Sang-Hoon You",
+        "Jong-Il Park",
+        "Sang Cheol Nam",
+        "Kyu-Young Park",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Energy Storage Materials",
+      "year": 2025,
+      "date": "2024-11-04",
+      "doi": "10.1016/j.ensm.2024.103884",
+      "featured": false,
+      "volume": "74",
+      "pages": "1-11",
+      "impactFactor": 20.2,
+      "jcrPercentile": 97.08,
+      "issn": "2405-8289",
+      "publisher": "ELSEVIER",
+      "leadAuthors": [
+        "Gogwon Choe"
+      ],
+      "correspondingAuthors": [
+        "Kyu-Young Park",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Reactive metal–support interaction of In2O3/crystalline carbon hybrid support for highly durable and efficient oxygen reduction reaction electrocatalyst",
+      "authors": [
+        "Seung Min Woo",
+        "Han Seul Kim",
+        "Pil Ju Youn",
+        "Kyung Rog Lee",
+        "Gyu Mi Kang",
+        "Sang-Hoon You",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim",
+        "Seung-Ho Yu",
+        "Jeong Hwan Han",
+        "Sung Jong Yoo",
+        "Il-Kyu Park"
+      ],
+      "journal": "Chemical Engineering Journal",
+      "year": 2025,
+      "date": "2025-02-01",
+      "doi": "10.1016/j.cej.2025.159586",
+      "featured": false,
+      "volume": "505",
+      "pages": "1-11",
+      "impactFactor": 13.2,
+      "jcrPercentile": 95.78,
+      "issn": "1385-8947",
+      "publisher": "ELSEVIER SCIENCE SA",
+      "publisherCountry": "SWITZERLAND",
+      "leadAuthors": [
+        "Seung Min Woo"
+      ],
+      "correspondingAuthors": [
+        "Jeong Hwan Han",
+        "Sung Jong Yoo",
+        "Il-Kyu Park"
+      ]
+    },
+    {
+      "title": "Phosphorus-Doped Highly Crystalline Carbon for High Platinum Stability and Robust Support in Proton-Exchange Membrane Fuel Cells",
+      "authors": [
+        "Han Seul Kim",
+        "Seung Min Woo",
+        "Gyu Mi Kang",
+        "Sang-Hoon You",
+        "Sang-Seok Lee",
+        "Subin Park",
+        "Jae-Hyun Park",
+        "Yoonbin Cho",
+        "Kyung Rog Lee",
+        "Kug-Seung Lee",
+        "Yong-Tae Kim",
+        "Seung-Ho Yu",
+        "Il-Kyu Park",
+        "Sung Jong Yoo"
+      ],
+      "journal": "Small Methods",
+      "year": 2025,
+      "date": "2025-06-06",
+      "doi": "10.1002/smtd.202500481",
+      "featured": false,
+      "volume": "2500481",
+      "pages": "1-12",
+      "impactFactor": 9.1,
+      "jcrPercentile": 77.6,
+      "issn": "2366-9608",
+      "publisher": "ELSEVIER",
+      "leadAuthors": [
+        "Han Seul Kim"
+      ],
+      "correspondingAuthors": [
+        "Il-Kyu Park",
+        "Sung Jong Yoo"
+      ]
+    },
+    {
+      "title": "Efficient solar-driven hydrogen peroxide production enabled by a perovskite electrochemical device integrated with a cobalt-based chiral catalyst",
+      "authors": [
+        "Young Sun Park",
+        "Jaerim Kim",
+        "Subin Moon",
+        "Eunji Ahn",
+        "Hyeonwoong Hwang",
+        "Sang-Hoon You",
+        "Juwon Lee",
+        "Chang-Seop Jeong",
+        "Wooyong Jeong",
+        "Hyoung-il Kim",
+        "Yong-Tae Kim",
+        "Kug-Seung Lee",
+        "Donghwa Lee",
+        "Jong Kyu Kim",
+        "Jooho Moon"
+      ],
+      "journal": "Energy & Environmental Science",
+      "year": 2026,
+      "date": "2025-11-25",
+      "doi": "10.1039/d5ee04313a",
+      "featured": false,
+      "volume": "19",
+      "issue": "1",
+      "pages": "312-326",
+      "impactFactor": 31,
+      "jcrPercentile": 99.6,
+      "issn": "1754-5692",
+      "publisher": "ROYAL SOCIETY OF CHEMISTRY",
+      "leadAuthors": [
+        "Young Sun Park",
+        "Jaerim Kim",
+        "Subin Moon"
+      ],
+      "correspondingAuthors": [
+        "Jong Kyu Kim",
+        "Jooho Moon"
+      ]
+    },
+    {
+      "title": "Efficient Bubble Removal in Superhydrophilic Gas Diffusion Electrodes via Poly(vinyl alcohol) Coating for High-Current Anion-Exchange Membrane Water Electrolysis",
+      "authors": [
+        "In-Ho Baek",
+        "Sang-Mun Jung",
+        "DoEunKim",
+        "Jihyun Choi",
+        "Jinwoo Baek",
+        "Byung-Hun Lee",
+        "Byung-Jo Lee",
+        "Haeyong Shin",
+        "Sang-Hoon You",
+        "Kyu-Su Kim",
+        "Hyun S. Park",
+        "HangJin Jo",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Journal of Materials Chemistry A",
+      "year": 2026,
+      "date": "2026-05-27",
+      "doi": "10.1039/d6ta01893a",
+      "featured": false,
+      "volume": "14",
+      "issue": "38",
+      "pages": "25565-25576",
+      "impactFactor": 9.5,
+      "jcrPercentile": 86.4,
+      "issn": "2050-7488",
+      "publisher": "ROYAL SOC CHEMISTRY",
+      "publisherCountry": "ENGLAND",
+      "leadAuthors": [
+        "In-Ho Baek",
+        "Sang-Mun Jung",
+        "DoEunKim"
+      ],
+      "correspondingAuthors": [
+        "Hyun S. Park",
+        "HangJin Jo",
+        "Yong-Tae Kim"
+      ]
+    },
+    {
+      "title": "Niobium-modified nickel electrocatalysts for durability enhancement of alkaline water electrolysis under intermittent operation",
+      "authors": [
+        "Sang-Mun Jung",
+        "Byung-Jo Lee",
+        "Yoojin Lee",
+        "Wonjoon Choi",
+        "Kyu-Su Kim",
+        "Jaeik Kwak",
+        "Hoyeon Shin",
+        "Jinwoo Baek",
+        "In-Ho Baek",
+        "Haeyong Shin",
+        "Sang-Hoon You",
+        "Hyun-Yup Kim",
+        "Jeong Woo Han",
+        "Yong-Tae Kim"
+      ],
+      "journal": "Chemical Engineering Journal",
+      "year": 2026,
+      "date": "2026-09-06",
+      "doi": "10.1016/j.cej.2026.181681",
+      "featured": false,
+      "volume": "548",
+      "pages": "1-13",
+      "impactFactor": 12.5,
+      "jcrPercentile": 96,
+      "issn": "1385-8947",
+      "publisher": "ELSEVIER SCIENCE SA",
+      "publisherCountry": "SWITZERLAND",
+      "leadAuthors": [
+        "Sang-Mun Jung",
+        "Byung-Jo Lee",
+        "Yoojin Lee"
+      ],
+      "correspondingAuthors": [
+        "Jeong Woo Han",
+        "Yong-Tae Kim"
+      ]
     }
   ]
 }

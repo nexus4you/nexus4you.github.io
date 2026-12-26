@@ -12,6 +12,7 @@ const [site, researchData, members, alumni, publications, notice, gallery, facil
       'funding', 'partners', 'slides'].map(readList)
   ]);
 const { items: research = [], focus = [] } = researchData;
+const [patents, conferences, projects] = await Promise.all(['patents', 'conferences', 'projects'].map(readList));
 members.push(...alumni.map((person) => ({ ...person, category: 'alumni' })));
 const posts = [
   ...notice.map((post) => ({ ...post, category: 'notice' })),
@@ -52,9 +53,8 @@ const recent = (a, b) => (b.date ?? '').localeCompare(a.date ?? '');
 const sortedPosts = [...posts].reverse().sort(recent);
 const papers = [...publications].sort((a, b) => b.year - a.year || recent(a, b));
 const featured = papers.filter((paper) => paper.featured);
-const years = [...new Set(papers.map((paper) => paper.year))];
 const yearOptions = (years) => ['', ...years].map((year) =>
-  `<label class="year-option"><input type="radio" name="year" value="${year}"${year === '' ? ' checked' : ''}><span>${year || 'All'}</span></label>`
+  `<label class="year-option"><input type="radio" name="year" value="${escape(year)}"${year === '' ? ' checked' : ''}><span>${escape(year || 'All')}</span></label>`
 ).join('');
 const postPath = (post) => `/posts/${post.slug}/`;
 const description = '국립공주대학교 NEXUS LAB.은 수소에너지, 전기화학, 에너지 소재 및 시스템을 연구합니다.';
@@ -65,7 +65,7 @@ for (const [label, entries, key, allowed] of [
 ]) {
   for (const entry of entries) if (!Object.hasOwn(allowed, entry[key])) throw new Error(`${label} 분류 오류: ${entry[key]}`);
 }
-const researchIds = new Set();
+const researchIds = new Set(['topic', 'project']);
 for (const item of research) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || researchIds.has(item.id)) {
     throw new Error(`연구 분야 주소 ID 오류: ${item.id}`);
@@ -75,6 +75,13 @@ for (const item of research) {
 for (const paper of publications) {
   if (!Number.isInteger(paper.year) || paper.year < 1900 || paper.year > 9999) {
     throw new Error(`논문 출판 연도 오류: ${paper.title}`);
+  }
+  for (const field of ['jcrPercentile', 'impactFactor']) {
+    const value = paper[field];
+    if (value == null || value === '') continue;
+    if (!Number.isFinite(value) || value < 0 || (field === 'jcrPercentile' && value > 100)) {
+      throw new Error(`논문 지표 오류 (${field}): ${paper.title}`);
+    }
   }
 }
 const slugs = new Set();
@@ -170,28 +177,135 @@ function paperCard(paper, { showCaption = true } = {}) {
   </article>`;
 }
 
+function authorList(names = []) {
+  return names.map((author) => {
+    const name = escape(author);
+    return ['sang-hoon you', '유상훈'].includes(author.trim().toLowerCase()) ? `<strong>${name}</strong>` : name;
+  }).join(', ');
+}
+
+function journalMetrics({ jcrPercentile, impactFactor }) {
+  const values = [];
+  if (Number.isFinite(jcrPercentile)) {
+    const top = Number((100 - jcrPercentile).toFixed(2));
+    values.push(`JCR 상위 ${top}%`);
+  }
+  if (Number.isFinite(impactFactor)) values.push(`IF ${impactFactor}`);
+  return values.length ? `<span class="journal-metrics">${values.join(' · ')}</span>` : '';
+}
+
 function journalArticle(paper) {
   const external = paper.url || (paper.doi && `https://doi.org/${paper.doi}`);
-  const authors = paper.authors.map((author) => {
-    const name = escape(author);
-    return author.trim().toLowerCase() === 'sang-hoon you' ? `<strong>${name}</strong>` : name;
-  }).join(', ');
+  const citation = [
+    paper.volume && `Vol. ${paper.volume}`,
+    paper.issue && `No. ${paper.issue}`,
+    paper.pages && `pp. ${paper.pages}`
+  ].filter(Boolean).join(', ');
   const articleLink = (url, label) => `<a class="text-link journal-link" href="${escape(validExternal(url))}">${label} <span aria-hidden="true">↗</span></a>`;
   const links = [
     external ? articleLink(external, 'View Publication') : '',
     paper.coverUrl ? articleLink(paper.coverUrl, '학술지 표지 보기') : ''
   ].filter(Boolean);
   const hasImage = paper.cover || paper.preview;
-  return `<article class="journal-row${hasImage ? ' journal-with-image' : ''}" data-paper data-year="${escape(paper.year)}">
+  return `<article class="journal-row${hasImage ? ' journal-with-image' : ''}" data-paper data-record data-year="${escape(paper.year)}">
     <div class="journal-info">
-      <p class="journal-meta"><span>${escape(paper.journal)}</span><span class="journal-year">${escape(paper.year)}</span></p>
+      <p class="journal-meta"><span>${escape(paper.journal)}</span><span class="journal-year">${escape(paper.year)}</span>
+        ${citation ? `<span class="journal-citation">${escape(citation)}</span>` : ''}
+        ${journalMetrics(paper)}
+      </p>
       <h3 data-title>${escape(paper.title)}</h3>
-      <p class="journal-authors" data-authors>${authors}</p>
-${paper.doi ? `<p class="journal-doi">DOI ${link(validExternal(`https://doi.org/${paper.doi}`), paper.doi)}</p>` : ''}
+      <p class="journal-authors" data-authors>${authorList(paper.authors)}</p>
+      ${paper.doi || paper.date ? `<p class="journal-doi">
+        ${paper.date ? `<span>게재일 ${dateLabel(paper.date)}</span>` : ''}
+        ${paper.doi ? `<span>DOI ${link(validExternal(`https://doi.org/${paper.doi}`), paper.doi)}</span>` : ''}
+      </p>` : ''}
 ${links.length ? `<div class="journal-links">${links.join('')}</div>` : ''}
     </div>
 ${hasImage ? `<figure class="journal-figure">${paperImage(paper)}</figure>` : ''}
   </article>`;
+}
+
+function sectionTabs(label, names) {
+  return `<nav class="container section-tabs" aria-label="${label}" data-tabs>
+    ${names.map((name) => `<a id="tab_${name.toLowerCase()}" href="#${name.toLowerCase()}">${name}</a>`).join('')}
+  </nav>`;
+}
+
+const yearOf = (date) => date?.slice(0, 4);
+const patentDates = (p) => [yearOf(p.applicationDate), yearOf(p.registrationDate)].filter(Boolean);
+function projectYears(project) {
+  const start = yearOf(project.startDate);
+  const end = yearOf(project.endDate);
+  if (!start || !end) return [start || end].filter(Boolean);
+  if (end < start) throw new Error(`연구 기간 오류: ${project.title}`);
+  return Array.from({ length: end - start + 1 }, (_, i) => String(Number(start) + i));
+}
+
+function recordSection({ id, label, unit = '건', entries, yearsFor, yearLabel, placeholder, render }) {
+  const years = [...new Set(entries.flatMap(yearsFor).filter(Boolean))].sort().reverse();
+  const yearControl = id === 'project'
+    ? `<select name="year" aria-label="${yearLabel}"><option value="">전체 연구 기간</option>
+        ${years.map((year) => `<option value="${escape(year)}">${escape(year)}년</option>`).join('')}</select>`
+    : `<fieldset class="year-filter"><legend class="sr-only">${yearLabel}</legend><div>${yearOptions(years)}</div></fieldset>`;
+  return `<section class="container section publication-section" data-panel id="${id}">
+    <h2 class="panel-heading">${label}</h2>
+    <form class="filters" data-publication-filter hidden role="search" aria-label="${label} 검색">
+      ${yearControl}
+      <div class="journal-query">
+        <label><span class="sr-only">${placeholder}</span><input type="search" name="query" placeholder="${placeholder}"></label>
+        <button type="reset" class="journal-reset">초기화</button>
+      </div>
+    </form>
+    <div class="result-line">
+      <p class="filter-status" data-results data-label="${label}" data-unit="${unit}" role="status">${label} ${entries.length}${unit}</p>
+      ${id === 'paper' ? '<p>JCR과 IF는 게재 당시 기준입니다.</p>' : ''}
+    </div>
+    ${entries.map(render).join('')}
+    <p class="empty" data-no-results ${entries.length ? 'hidden' : ''}>${entries.length ? '검색 조건에 맞는 결과가 없습니다.' : '등록된 내역이 없습니다.'}</p>
+  </section>`;
+}
+
+function record({ title, years, meta, tag, authors, details }) {
+  const fields = details.filter(([, value]) => value);
+  return `<article class="journal-row" data-record data-year="${escape(years.join(' '))}">
+    <div class="journal-info">
+      ${meta || tag ? `<p class="journal-meta">${meta ? `<span>${escape(meta)}</span>` : ''}${tag ? `<span class="journal-year">${escape(tag)}</span>` : ''}</p>` : ''}
+      <h3 data-title>${escape(title)}</h3>
+      ${authors?.length ? `<p class="journal-authors" data-authors>${authorList(authors)}</p>` : ''}
+      ${fields.length ? `<dl class="record-details">${fields.map(([key, value]) => `<div><dt>${key}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : ''}
+    </div>
+  </article>`;
+}
+
+function patentRow(patent) {
+  const event = (number, date) => [number, date].filter(Boolean).join(' · ');
+  return record({
+    title: patent.title, years: patentDates(patent), meta: patent.country, tag: patent.status,
+    authors: patent.inventors,
+    details: [
+      ['출원', event(patent.applicationNumber, patent.applicationDate)],
+      ['등록', event(patent.registrationNumber, patent.registrationDate)]
+    ]
+  });
+}
+
+function conferenceRow(item) {
+  return record({
+    title: item.title || item.conference, years: [yearOf(item.date)],
+    meta: item.title ? item.conference : '', tag: item.type, authors: item.authors,
+    details: [['일자', item.date], ['장소', item.location], ['주최', item.organizer]]
+  });
+}
+
+function projectRow(item) {
+  const period = [item.startDate, item.endDate].filter(Boolean).join(' – ');
+  return record({
+    title: item.title, years: projectYears(item), meta: period, tag: item.role,
+    details: [
+      ['지원 기관', item.agency], ['과제책임자', item.pi],
+      ['지원 금액', Number.isFinite(item.amount) ? `${item.amount.toLocaleString('ko-KR')}원` : '']
+    ]
+  });
 }
 
 function newsRow(post) {
@@ -337,10 +451,17 @@ const about = `${hero('About', '연구실 소개 및 연구 목표')}
 </div>`;
 
 const researchPage = `${hero('Research', '소재와 계면에서 에너지 시스템까지')}
-<section class="container section research-section">${heading('Research Areas')}${researchGrid()}</section>
-<div class="muted-section"><section class="container section">${heading('Scientific Focus')}
-  <div class="focus-grid">${focus.map(({ title, detail }) => `<article><h3>${escape(title)}</h3><p>${escape(detail)}</p></article>`).join('')}</div>
-</section></div>`;
+${sectionTabs('연구 분야와 과제', ['Topic', 'Project'])}
+<div data-panel id="topic">
+  <section class="container section research-section">${heading('Research Areas')}${researchGrid()}</section>
+  <div class="muted-section"><section class="container section">${heading('Scientific Focus')}
+    <div class="focus-grid">${focus.map(({ title, detail }) => `<article><h3>${escape(title)}</h3><p>${escape(detail)}</p></article>`).join('')}</div>
+  </section></div>
+</div>
+${recordSection({
+  id: 'project', label: '연구과제', entries: projects.sort((a, b) => (b.startDate || '').localeCompare(a.startDate || '')),
+  yearsFor: projectYears, yearLabel: '연구 수행 연도', placeholder: '과제명, 기관, 책임자, 역할', render: projectRow
+})}`;
 
 const profileText = (value) => typeof value === 'string' ? value.trim() : '';
 
@@ -419,19 +540,21 @@ const membersPage = `${hero('Members', 'NEXUS LAB. 구성원')}
   }).join('')}
 </div>`;
 
-const publicationsPage = `${hero('Publications', '연도별 학술 논문 및 DOI')}
-<section class="container section publication-section">${heading('Journal Articles')}
-  <form class="filters" data-publication-filter hidden role="search" aria-label="논문 검색">
-    <fieldset class="year-filter"><legend class="sr-only">출판연도</legend><div>${yearOptions(years)}</div></fieldset>
-    <div class="journal-query">
-      <label><span class="sr-only">제목 및 저자 검색</span><input type="search" name="query" placeholder="논문 제목 또는 저자 이름"></label>
-      <button type="reset" class="journal-reset">초기화</button>
-    </div>
-  </form>
-  <p class="filter-status" data-results role="status"></p>
-  ${papers.map(journalArticle).join('')}
-  <p class="empty" data-no-results ${papers.length ? 'hidden' : ''}>${papers.length ? '검색 조건에 맞는 논문이 없습니다.' : '등록된 논문이 없습니다.'}</p>
-</section>`;
+const publicationsPage = `${hero('Publications', '학술 논문, 특허 및 학회 활동')}
+${sectionTabs('연구 실적', ['Paper', 'Patent', 'Conference'])}
+${recordSection({
+  id: 'paper', label: '논문', unit: '편', entries: papers, yearsFor: (paper) => [paper.year],
+  yearLabel: '발행 연도', placeholder: '제목, 저자, 학술지, DOI', render: journalArticle
+})}
+${recordSection({
+  id: 'patent', label: '특허',
+  entries: patents.sort((a, b) => (b.registrationDate || b.applicationDate || '').localeCompare(a.registrationDate || a.applicationDate || '')),
+  yearsFor: patentDates, yearLabel: '출원 또는 등록 연도', placeholder: '특허명, 발명자, 국가, 번호', render: patentRow
+})}
+${recordSection({
+  id: 'conference', label: '학회', entries: conferences.sort(recent), yearsFor: (item) => [yearOf(item.date)],
+  yearLabel: '학회 연도', placeholder: '학회명, 제목, 저자, 장소', render: conferenceRow
+})}`;
 
 const facilitiesPage = `${hero('Facilities', '연구 장비 및 실험 시설')}
 <section class="container section facilities-section">${heading('Research Equipment')}
@@ -463,9 +586,9 @@ const contact = `${hero('Contact', '국립공주대학교 NEXUS LAB. 연락처 �
 const pages = {
   Home: [description, home],
   About: ['국립공주대학교 NEXUS LAB. 연구실 소개와 연구 방향', about],
-  Research: ['수소에너지, 에너지 소재, 전기화학 전극, 에너지 시스템 설계 연구', researchPage],
+  Research: ['수소에너지, 에너지 소재, 전기화학 전극, 에너지 시스템 설계 연구와 연구과제', researchPage],
   Members: ['교수와 대학원생, 학부연구생 및 졸업생', membersPage],
-  Publications: ['NEXUS LAB. 논문 목록, 저자, 출판연도와 DOI', publicationsPage],
+  Publications: ['NEXUS LAB. 학술 논문, 특허 출원과 등록, 학회 발표 및 활동', publicationsPage],
   Facilities: ['NEXUS LAB. 연구 장비 및 실험 시설', facilitiesPage],
   News: ['연구실 공지사항과 사진 갤러리', newsPage],
   Contact: ['연구실 주소, 교수 연락처 및 천안캠퍼스 지도', contact]

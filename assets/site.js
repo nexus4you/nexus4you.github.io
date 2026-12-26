@@ -87,30 +87,78 @@ if (carousel && carousel.querySelectorAll('.slide').length > 1) {
   syncPlayback();
 }
 
-const filter = document.querySelector('[data-publication-filter]');
-if (filter) {
-  const papers = [...document.querySelectorAll('[data-paper]')];
-  const result = document.querySelector('[data-results]');
-  const empty = document.querySelector('[data-no-results]');
-  const years = [...filter.querySelectorAll('input[name="year"]')];
-  const query = filter.elements.query;
-  const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase().trim();
-  const searchable = papers.map((paper) => ({
-    paper,
-    text: normalize(`${paper.querySelector('[data-title]').textContent} ${paper.querySelector('[data-authors]').textContent}`)
+const tabList = document.querySelector('[data-tabs]');
+if (tabList) {
+  const tabs = [...tabList.querySelectorAll('a')];
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  tabList.setAttribute('role', 'tablist');
+
+  function syncTabs() {
+    // Old research links point to individual cards inside the Topic panel.
+    const target = document.getElementById(location.hash.slice(1));
+    const index = Math.max(0, panels.findIndex((panel) => panel.contains(target)));
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+  }
+
+  function activate(tab) {
+    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+    syncTabs();
+    tab.focus({ preventScroll: true });
+  }
+
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(tab);
+    });
+    tab.addEventListener('keydown', (event) => {
+      const next = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0, End: tabs.length - 1, ' ': i
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      activate(tabs[next]);
+    });
+  });
+  window.addEventListener('hashchange', syncTabs);
+  syncTabs();
+}
+
+for (const filter of document.querySelectorAll('[data-publication-filter]')) {
+  const panel = filter.closest('[data-panel]');
+  const result = panel.querySelector('[data-results]');
+  const empty = panel.querySelector('[data-no-results]');
+  const normalize = (value) => value.normalize('NFKC').toLowerCase().trim();
+  const records = [...panel.querySelectorAll('[data-record]')].map((row) => ({
+    row,
+    years: row.dataset.year.split(' '),
+    text: normalize(row.textContent)
   }));
 
   function update() {
-    const terms = normalize(query.value).split(/\s+/).filter(Boolean);
-    const year = years.find((option) => option.checked)?.value ?? '';
+    const terms = normalize(filter.elements.query.value).split(/\s+/).filter(Boolean);
+    const year = filter.elements.year.value;
     let visible = 0;
-    for (const { paper, text } of searchable) {
-      const match = (!year || paper.dataset.year === year) &&
-        terms.every((term) => text.includes(term));
-      paper.hidden = !match;
+    for (const record of records) {
+      const match = (!year || record.years.includes(year)) && terms.every((term) => record.text.includes(term));
+      record.row.hidden = !match;
       visible += Number(match);
     }
-    result.textContent = `논문 ${visible}편`;
+    result.textContent = `${result.dataset.label} ${visible}${result.dataset.unit}`;
     empty.hidden = visible > 0;
   }
 
