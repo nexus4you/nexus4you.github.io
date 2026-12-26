@@ -84,12 +84,12 @@ for (const post of posts) {
 }
 
 const logo = await brandIcons(root, asset(site.labLogo || "Symbol_og.png"));
-const brand = (src, wordmark) => `<a class="brand" href="/" aria-label="${escape(site.university)} ${escape(site.name)} 홈">
+const brand = (src, wordmark) => `<a class="brand" href="/" aria-label="${escape(site.name)} 홈">
   <img src="${src}" width="42" height="42" alt="">
   <span class="brand-rule"></span>
-  <span>${wordmark && site.name === 'NEXUS LAB.'
-    ? `<span class="brand-wordmark"><img src="${wordmark}" width="1941" height="829" alt=""></span>`
-    : `<strong>${escape(site.name)}</strong>`}<small>KONGJU NATIONAL UNIVERSITY</small></span>
+  ${wordmark && site.name === 'NEXUS LAB.'
+    ? `<span class="brand-wordmark"><img src="${wordmark}" width="1941" height="829" alt="${escape(site.fullName)}"></span>`
+    : `<strong>${escape(site.name)}</strong>`}
 </a>`;
 
 function header(active) {

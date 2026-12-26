@@ -62,15 +62,24 @@ button { cursor: pointer; }
 .brand { display: inline-flex; flex: none; align-items: center; gap: 12px; text-decoration: none; line-height: 1.04; }
 .brand > img { object-fit: contain; width: var(--symbol-size, 42px); height: var(--symbol-size, 42px); }
 .brand strong { display: block; font-size: 25px; letter-spacing: -.015em; font-weight: var(--weight-semibold); white-space: nowrap; }
-.brand small { display: block; font-size: 9px; margin-top: 6px; letter-spacing: .045em; font-weight: 400; }
 .brand-rule { background: var(--line); width: 1px; height: 30px; }
-/* Both original PNGs share the same lettering. Keep the footer tagline as editable text. */
-.brand-wordmark { display: block; width: 153px; aspect-ratio: 1433 / 341; overflow: hidden; }
-.brand-wordmark img {
+/* The footer already shows the full name as editable text below the logo. */
+.brand-wordmark { position: relative; width: 153px; aspect-ratio: 1433 / 341; overflow: hidden; }
+.site-header .brand-wordmark { width: 177px; aspect-ratio: 1433 / 418; }
+.brand-wordmark img, .site-header .brand-wordmark::after {
   max-width: none;
   width: calc(100% * 1941 / 1433);
   height: auto;
   transform: translate(calc(-100% * 265 / 1941), calc(-100% * 199 / 829));
+}
+/* The OG and navy originals share a canvas. Show only the navy tagline below the OG lettering. */
+.site-header .brand-wordmark::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  aspect-ratio: 1941 / 829;
+  background: url("./images/Logo_navy.png") no-repeat center / contain;
+  clip-path: inset(66% 0 0);
 }
 #navigation { display: flex; align-items: stretch; gap: clamp(15px, 2vw, 28px); }
 #navigation a { position: relative; display: grid; place-items: center; min-height: 82px; text-decoration: none; font-size: 15px; font-weight: var(--weight-medium); white-space: nowrap; }
@@ -233,8 +242,7 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
   .brand { gap: 9px; --symbol-size: 34px; }
   .brand strong { font-size: 22px; }
   .brand:has(.brand-wordmark) { --symbol-size: 48px; }
-  .brand-wordmark { width: 140px; }
-  .brand:has(.brand-wordmark) small { font-size: 8.25px; margin-top: 4px; }
+  .brand-wordmark, .site-header .brand-wordmark { width: 140px; }
   .home-research, .goal-grid, .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
@@ -244,6 +252,7 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
   #navigation a { min-height: 44px; }
   .site-header .brand { --symbol-size: 39px; }
   .site-header .brand:has(.brand-wordmark) { --symbol-size: 48px; }
+  .site-header .brand-wordmark { width: 154px; }
   .site-header .brand strong { font-size: 25px; }
   .research-card { grid-template-columns: 57% 43%; }
 }
@@ -279,7 +288,6 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
 @media (max-width: 360px) {
   .site-header .brand:has(.brand-wordmark) { --symbol-size: 43px; gap: 6px; }
   .site-header .brand-wordmark { width: 123px; }
-  .site-header .brand:has(.brand-wordmark) small { font-size: 7.25px; }
   .slide { height: 488px; }
   .slide-heading :is(h1, h2) { font-size: 25px; }
   .hero-art { width: min(100%, 230px); }
