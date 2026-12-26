@@ -2,15 +2,18 @@
   "items": [
     {
       "amount": "6.10억 원",
-      "label": "국가 연구책임 과제 3건"
+      "label": "국가 연구책임 과제 3건",
+      "labelEn": "3 national grants as principal investigator"
     },
     {
       "amount": "216억 원 규모",
-      "label": "글로컬랩 컨소시엄 과제"
+      "label": "글로컬랩 컨소시엄 과제",
+      "labelEn": "Glocal Lab consortium project"
     },
     {
       "amount": "5,000만 원",
-      "label": "교내 연구과제 8건"
+      "label": "교내 연구과제 8건",
+      "labelEn": "8 university research grants"
     }
   ]
 }

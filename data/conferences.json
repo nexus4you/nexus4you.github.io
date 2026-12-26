@@ -3,7 +3,9 @@
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
       "conference": "2020년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2020 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Poster",
       "date": "2020-04-01",
       "authors": [
@@ -21,7 +23,9 @@
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
       "conference": "2021년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2021 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Poster",
       "date": "2021-04-08",
       "authors": [
@@ -47,7 +51,9 @@
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
       "conference": "2022년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2022 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Poster",
       "date": "2022-04-07",
       "authors": [
@@ -59,14 +65,18 @@
     },
     {
       "conference": "2023 포항 국제수소연료전지 포럼",
+      "conferenceEn": "2023 Pohang International Hydrogen and Fuel Cell Forum",
       "organizer": "포항시, 포항테크노파크",
+      "organizerEn": "City of Pohang and Pohang Technopark",
       "date": "2023-10-26",
       "location": "Pohang, Korea"
     },
     {
       "title": "Enhancing Durability of Automotive Fuel Cells via Selective Electrical Conductivity induced by Tungsten Oxide Layer coated directly on Membrane Electrode Assembly",
       "conference": "2024년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2024 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Oral",
       "date": "2024-04-03",
       "authors": [
@@ -77,7 +87,9 @@
     },
     {
       "conference": "2025 한국전기화학회 수소 산업기술 심포지엄",
+      "conferenceEn": "2025 Korean Electrochemical Society Symposium on Hydrogen Industry and Technology",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "date": "2025-02-21",
       "location": "Seoul, Korea"
     },
@@ -96,7 +108,9 @@
     {
       "title": "Navigating Start-up/Shut-down Challenges through Innovative Approaches in Automotive Fuel Cell Durability",
       "conference": "2025년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2025 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Oral",
       "date": "2025-04-02",
       "authors": [
@@ -108,7 +122,9 @@
     {
       "title": "Enhancing Durability of Automotive Fuel Cells via Selective Electrical Conductivity induced by Tungsten Oxide Layer coated directly on Membrane Electrode Assembly",
       "conference": "2025년도 한국전기화학회 춘계총회 및 학술발표회",
+      "conferenceEn": "2025 Spring General Meeting and Scientific Conference of the Korean Electrochemical Society",
       "organizer": "한국전기화학회",
+      "organizerEn": "Korean Electrochemical Society",
       "type": "Poster",
       "date": "2025-04-02",
       "authors": [

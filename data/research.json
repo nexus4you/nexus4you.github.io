@@ -5,54 +5,68 @@
       "name": "Hydrogen Energy",
       "description": "수소에너지 연구 · 연료전지 및 수전해",
       "image": "/assets/images/hydrogen.jpg",
-      "alt": "수소에너지 연구를 나타낸 일러스트"
+      "alt": "수소에너지 연구를 나타낸 일러스트",
+      "descriptionEn": "Fuel cells and hydrogen production by water electrolysis",
+      "altEn": "Hydrogen production, storage and fuel cell vehicles"
     },
     {
       "id": "materials",
       "name": "Advanced Energy Materials",
       "description": "반도체 접합 및 전기 촉매소재 개발",
       "image": "/assets/images/materials.jpg",
-      "alt": "에너지 소재 연구 이미지"
+      "alt": "에너지 소재 연구 이미지",
+      "descriptionEn": "Semiconductor junctions and electrocatalysts",
+      "altEn": "Semiconductor junction and catalyst surface"
     },
     {
       "id": "electrochemistry",
       "name": "Electrochemistry & Electrodes",
       "description": "전기화학 전극 제작 및 성능·내구성 평가",
       "image": "/assets/images/electrochemistry.jpg",
-      "alt": "전기화학 전극 연구를 나타낸 일러스트"
+      "alt": "전기화학 전극 연구를 나타낸 일러스트",
+      "descriptionEn": "Electrode fabrication, performance and durability testing",
+      "altEn": "Electrodes and electrochemical testing equipment"
     },
     {
       "id": "systems",
       "name": "Energy System Design",
       "description": "열·유동 시스템 설계 및 해석",
       "image": "/assets/images/systems.jpg",
-      "alt": "열·유동 시스템 설계를 나타낸 일러스트"
+      "alt": "열·유동 시스템 설계를 나타낸 일러스트",
+      "descriptionEn": "Thermal and fluid system design and analysis",
+      "altEn": "Computational models of heat transfer and fluid flow"
     }
   ],
   "focus": [
     {
       "title": "PEM fuel cell durability",
-      "detail": "장기 운전 중 연료전지의 성능 저하를 일으키는 메커니즘을 연구합니다."
+      "detail": "장기 운전 중 연료전지의 성능 저하를 일으키는 메커니즘을 연구합니다.",
+      "detailEn": "We investigate why proton exchange membrane fuel cells lose performance over time."
     },
     {
       "title": "Water electrolysis durability",
-      "detail": "수전해 운전 조건에서 소재와 전극의 안정성을 평가합니다."
+      "detail": "수전해 운전 조건에서 소재와 전극의 안정성을 평가합니다.",
+      "detailEn": "We test the stability of materials and electrodes under water electrolysis conditions."
     },
     {
       "title": "Start-up / shut-down degradation",
-      "detail": "기동·정지 과정이 전기화학 시스템에 미치는 영향을 분석합니다."
+      "detail": "기동·정지 과정이 전기화학 시스템에 미치는 영향을 분석합니다.",
+      "detailEn": "We examine how repeated start-ups and shutdowns affect electrode performance."
     },
     {
       "title": "Electrocatalysts",
-      "detail": "전기 촉매의 활성, 안정성과 열화 메커니즘을 연구합니다."
+      "detail": "전기 촉매의 활성, 안정성과 열화 메커니즘을 연구합니다.",
+      "detailEn": "We study the activity, stability and degradation of electrocatalysts."
     },
     {
       "title": "Protective coatings",
-      "detail": "전기화학 환경에서 소재 표면을 보호하는 코팅을 연구합니다."
+      "detail": "전기화학 환경에서 소재 표면을 보호하는 코팅을 연구합니다.",
+      "detailEn": "We develop coatings that protect materials in electrochemical environments."
     },
     {
       "title": "Electrochemical interfaces",
-      "detail": "계면에서 일어나는 반응과 시스템 성능 및 내구성의 관계를 분석합니다."
+      "detail": "계면에서 일어나는 반응과 시스템 성능 및 내구성의 관계를 분석합니다.",
+      "detailEn": "We investigate how reactions at interfaces affect system performance and durability."
     }
   ]
 }
