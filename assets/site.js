@@ -87,6 +87,23 @@ if (carousel && carousel.querySelectorAll('.slide').length > 1) {
   syncPlayback();
 }
 
+// Retain bookmarks to the former single-page Publications tabs.
+const publicationNav = document.querySelector('.publication-nav');
+if (publicationNav) {
+  function followPublicationHash() {
+    const target = [...publicationNav.querySelectorAll('a')].find((a) => a.dataset.section === location.hash.slice(1));
+    if (!target) return;
+    if (target.hasAttribute('aria-current')) {
+      history.replaceState(history.state, '', target.pathname + location.search);
+      window.scrollTo(0, 0);
+    } else {
+      location.replace(target.pathname + location.search);
+    }
+  }
+  window.addEventListener('hashchange', followPublicationHash);
+  followPublicationHash();
+}
+
 const tabList = document.querySelector('[data-tabs]');
 if (tabList) {
   const tabs = [...tabList.querySelectorAll('a')];
@@ -117,7 +134,8 @@ if (tabList) {
     tab.setAttribute('aria-controls', panel.id);
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
+    // A panel starting with a form already has its own keyboard entry point.
+    if (!panel.querySelector('[data-publication-filter]')) panel.tabIndex = 0;
     tab.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -145,8 +163,8 @@ for (const filter of document.querySelectorAll('[data-publication-filter]')) {
   const normalize = (value) => value.normalize('NFKC').toLowerCase().trim();
   const records = [...panel.querySelectorAll('[data-record]')].map((row) => ({
     row,
-    years: row.dataset.year.split(' '),
-    text: normalize(row.textContent)
+    years: row.dataset.year.split(' ').filter(Boolean).map((year) => String(Math.max(filter.dataset.archiveYear, year))),
+    text: normalize(row.textContent + ' ' + (row.dataset.keywords || ''))
   }));
 
   function update() {

@@ -21,7 +21,7 @@
       "doi": "10.1021/acsenergylett.2c02656",
       "url": "https://doi.org/10.1021/acsenergylett.2c02656",
       "featured": true,
-      "cover": null,
+      "cover": "/assets/images/cover-acsenergylett-2c02656.jpeg",
       "preview": "/assets/images/acs.png",
       "coverUrl": "https://pubs.acs.org/toc/aelccp/8/5",
       "volume": "8",
@@ -75,7 +75,8 @@
         "Byungchan Bae",
         "Kug-Seung Lee",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-acscatal-2c05816.jpg"
     },
     {
       "title": "Enhancing durability of automotive fuel cells via selective electrical conductivity induced by tungsten oxide layer coated directly on membrane electrode assembly",
@@ -105,7 +106,9 @@
       ],
       "correspondingAuthors": [
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-sciadv-adi5696.jpg",
+      "cover": "/assets/images/cover-sciadv-adi5696.jpeg"
     },
     {
       "title": "Optimizing the Atomic Structure of Ruthenium Deposited on Pt/C Cathode Catalysts to Enhance Durability of Automotive Fuel Cell",
@@ -140,7 +143,8 @@
       "correspondingAuthors": [
         "Kug-Seung Lee",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-j-apcatb-2024-124486.jpg"
     },
     {
       "title": "Intrinsic reversibility in Ir-based electrocatalysts via dynamic segregated-surface reconstruction",
@@ -178,7 +182,9 @@
         "Jeong Woo Han",
         "Kug-Seung Lee",
         "Yong-Tae Kim"
-      ]
+      ],
+      "cover": "/assets/images/cover-d5ee05899f.jpg",
+      "preview": "/assets/images/paper-d5ee05899f.jpg"
     },
     {
       "title": "Asymmetric Ni single-atom sites from bio-MOF-1 enable spin-state modulation for highly efficient CO2 electroreduction",
@@ -215,7 +221,8 @@
       "correspondingAuthors": [
         "Hyung-Suk Oh",
         "Jeong Woo Han"
-      ]
+      ],
+      "preview": "/assets/images/paper-j-nanoen-2026-111880.jpg"
     },
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
@@ -249,7 +256,8 @@
       ],
       "correspondingAuthors": [
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-acsaem-9b01874.jpg"
     },
     {
       "title": "Selective electrocatalysis imparted by metal–insulator transition for durability enhancement of automotive fuel cells",
@@ -290,7 +298,9 @@
       ],
       "correspondingAuthors": [
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-s41929-020-0475-4.jpg",
+      "cover": "/assets/images/cover-s41929-020-0475-4.png"
     },
     {
       "title": "Extremely fast electrochromic supercapacitors based on mesoporous WO3 prepared by an evaporation-induced self-assembly",
@@ -325,7 +335,8 @@
         "Se Hyun Kim",
         "Hong Chul Moon",
         "Jin Kon Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-s41427-020-00257-w.jpg"
     },
     {
       "title": "Highly Active Electrocatalyst based on Ultra-low Loading of Ruthenium Supported on Titanium Carbide for Alkaline Hydrogen Evolution Reaction",
@@ -355,7 +366,8 @@
       ],
       "correspondingAuthors": [
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-jecst-2022-00178.jpg"
     },
     {
       "title": "Enhanced Activity and Selectivity for Electrochemical CO2 Reduction through Water Activation by Oxophilic Metal Deposited on Ag",
@@ -393,7 +405,8 @@
         "Jong Kyu Kim",
         "Seoin Back",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-acsaem-3c00530.jpg"
     },
     {
       "title": "Fast Electron Transfers of Non-Noble-Metal Tungsten Carbide Electrodes for Aqueous Thermo-Electrochemical Cells in Neutral Media",
@@ -428,7 +441,8 @@
       "correspondingAuthors": [
         "Sung Gu Kang",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-acsaem-3c00990.jpg"
     },
     {
       "title": "Tailoring local structures of atomically dispersed copper sites for highly selective CO2 electroreduction",
@@ -461,7 +475,8 @@
       "correspondingAuthors": [
         "Kug-Seung Lee",
         "Jeong Woo Han"
-      ]
+      ],
+      "preview": "/assets/images/paper-cey2-419.jpg"
     },
     {
       "title": "Balancing Layered Ordering and Lattice Oxygen Stability for Electrochemically Stable High-Nickel Layered Cathode for Lithium-ion Batteries",
@@ -496,7 +511,8 @@
       "correspondingAuthors": [
         "Kyu-Young Park",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-j-ensm-2024-103884.jpg"
     },
     {
       "title": "Reactive metal–support interaction of In2O3/crystalline carbon hybrid support for highly durable and efficient oxygen reduction reaction electrocatalyst",
@@ -533,7 +549,8 @@
         "Jeong Hwan Han",
         "Sung Jong Yoo",
         "Il-Kyu Park"
-      ]
+      ],
+      "preview": "/assets/images/paper-j-cej-2025-159586.jpg"
     },
     {
       "title": "Phosphorus-Doped Highly Crystalline Carbon for High Platinum Stability and Robust Support in Proton-Exchange Membrane Fuel Cells",
@@ -570,7 +587,8 @@
       "correspondingAuthors": [
         "Il-Kyu Park",
         "Sung Jong Yoo"
-      ]
+      ],
+      "preview": "/assets/images/paper-smtd-202500481.jpg"
     },
     {
       "title": "Efficient solar-driven hydrogen peroxide production enabled by a perovskite electrochemical device integrated with a cobalt-based chiral catalyst",
@@ -611,7 +629,8 @@
       "correspondingAuthors": [
         "Jong Kyu Kim",
         "Jooho Moon"
-      ]
+      ],
+      "preview": "/assets/images/paper-d5ee04313a.jpg"
     },
     {
       "title": "Efficient Bubble Removal in Superhydrophilic Gas Diffusion Electrodes via Poly(vinyl alcohol) Coating for High-Current Anion-Exchange Membrane Water Electrolysis",
@@ -652,7 +671,8 @@
         "Hyun S. Park",
         "HangJin Jo",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-d6ta01893a.jpg"
     },
     {
       "title": "Niobium-modified nickel electrocatalysts for durability enhancement of alkaline water electrolysis under intermittent operation",
@@ -692,7 +712,8 @@
       "correspondingAuthors": [
         "Jeong Woo Han",
         "Yong-Tae Kim"
-      ]
+      ],
+      "preview": "/assets/images/paper-j-cej-2026-181681.jpg"
     }
   ]
 }

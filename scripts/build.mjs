@@ -1,7 +1,13 @@
 import { brandIcons } from './brand-icons.mjs';
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
+async function versionedAsset(name) {
+  const bytes = await readFile(new URL(`assets/${name}`, root));
+  return `/assets/${name}?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}`;
+}
+const [stylesheet, script] = await Promise.all(['site.css', 'site.js'].map(versionedAsset));
 const read = async (name) => JSON.parse(await readFile(new URL(`data/${name}.json`, root), 'utf8'));
 const readList = async (name) => (await read(name)).items ?? [];
 const [site, researchData, members, alumni, publications, notice, gallery, facilities, funding, partners, slideSettings] =
@@ -12,7 +18,9 @@ const [site, researchData, members, alumni, publications, notice, gallery, facil
       'funding', 'partners', 'slides'].map(readList)
   ]);
 const { items: research = [], focus = [] } = researchData;
-const [patents, conferences, projects] = await Promise.all(['patents', 'conferences', 'projects'].map(readList));
+const [patents, conferences, projectData] = await Promise.all([readList('patents'), readList('conferences'), read('projects')]);
+const { items: projects = [] } = projectData;
+const researcher = projectData.researcher?.trim() || '';
 members.push(...alumni.map((person) => ({ ...person, category: 'alumni' })));
 const posts = [
   ...notice.map((post) => ({ ...post, category: 'notice' })),
@@ -53,8 +61,8 @@ const recent = (a, b) => (b.date ?? '').localeCompare(a.date ?? '');
 const sortedPosts = [...posts].reverse().sort(recent);
 const papers = [...publications].sort((a, b) => b.year - a.year || recent(a, b));
 const featured = papers.filter((paper) => paper.featured);
-const yearOptions = (years) => ['', ...years].map((year) =>
-  `<label class="year-option"><input type="radio" name="year" value="${escape(year)}"${year === '' ? ' checked' : ''}><span>${escape(year || 'All')}</span></label>`
+const yearOptions = (years, label = String) => ['', ...years].map((year) =>
+  `<label class="year-option"><input type="radio" name="year" value="${escape(year)}"${year === '' ? ' checked' : ''}><span>${escape(year ? label(year) : 'All')}</span></label>`
 ).join('');
 const postPath = (post) => `/posts/${post.slug}/`;
 const description = '국립공주대학교 NEXUS LAB.은 수소에너지, 전기화학, 에너지 소재 및 시스템을 연구합니다.';
@@ -130,8 +138,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${escape(canonical)}">
 <meta property="og:image" content="${escape(site.siteUrl + asset(image))}">
 ${logo.tags}
-<link rel="stylesheet" href="/assets/site.css">
-<script type="module" src="/assets/site.js"></script>
+<link rel="stylesheet" href="${stylesheet}">
+<script type="module" src="${script}"></script>
 </head>
 <body>
 ${header(active)}
@@ -142,9 +150,9 @@ ${footer}
 `;
 }
 
-const hero = (title, lead) => `<section class="page-hero"><div class="container">
+const hero = (title, lead, actions = '') => `<section class="page-hero"><div class="container">
   <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span>${escape(site.name)}</p>
-  <h1>${escape(title)}</h1><p class="page-lead">${escape(lead)}</p>
+  <h1>${escape(title)}</h1>${lead ? `<p class="page-lead">${escape(lead)}</p>` : ''}${actions}
 </div></section>`;
 const heading = (title, href, label) => `<div class="section-head"><h2>${escape(title)}</h2>${href ? link(href, label) : ''}</div>`;
 const empty = (message) => `<p class="empty">${escape(message)}</p>`;
@@ -221,7 +229,10 @@ function journalArticle(paper) {
       </p>` : ''}
 ${links.length ? `<div class="journal-links">${links.join('')}</div>` : ''}
     </div>
-${hasImage ? `<figure class="journal-figure">${paperImage(paper)}</figure>` : ''}
+${hasImage ? `<figure class="journal-figure">
+      <a href="${asset(paper.cover || paper.preview)}" aria-label="${escape(paper.title)} ${paper.cover ? '학술지 표지' : '첫 페이지'} 확대">${paperImage(paper)}</a>
+      ${paper.cover ? '<figcaption>표지 논문</figcaption>' : ''}
+    </figure>` : ''}
   </article>`;
 }
 
@@ -241,15 +252,17 @@ function projectYears(project) {
   return Array.from({ length: end - start + 1 }, (_, i) => String(Number(start) + i));
 }
 
+const archiveYear = 2023;
 function recordSection({ id, label, unit = '건', entries, yearsFor, yearLabel, placeholder, render }) {
-  const years = [...new Set(entries.flatMap(yearsFor).filter(Boolean))].sort().reverse();
+  const years = [...new Set(entries.flatMap(yearsFor).filter(Boolean).map((year) => Math.max(archiveYear, year)))].sort((a, b) => b - a);
+  const displayYear = (year) => year === archiveYear ? `${year}년까지` : id === 'project' ? `${year}년` : year;
   const yearControl = id === 'project'
     ? `<select name="year" aria-label="${yearLabel}"><option value="">전체 연구 기간</option>
-        ${years.map((year) => `<option value="${escape(year)}">${escape(year)}년</option>`).join('')}</select>`
-    : `<fieldset class="year-filter"><legend class="sr-only">${yearLabel}</legend><div>${yearOptions(years)}</div></fieldset>`;
+        ${years.map((year) => `<option value="${year}">${displayYear(year)}</option>`).join('')}</select>`
+    : `<fieldset class="year-filter"><legend class="sr-only">${yearLabel}</legend><div>${yearOptions(years, displayYear)}</div></fieldset>`;
   return `<section class="container section publication-section" data-panel id="${id}">
-    <h2 class="panel-heading">${label}</h2>
-    <form class="filters" data-publication-filter hidden role="search" aria-label="${label} 검색">
+    <h2 class="${id === 'project' ? 'panel-heading' : 'sr-only'}">${label}</h2>
+    <form class="filters" data-publication-filter data-archive-year="${archiveYear}" hidden role="search" aria-label="${label} 검색">
       ${yearControl}
       <div class="journal-query">
         <label><span class="sr-only">${placeholder}</span><input type="search" name="query" placeholder="${placeholder}"></label>
@@ -297,15 +310,42 @@ function conferenceRow(item) {
   });
 }
 
+const isLeadProject = (item) => Boolean(researcher) && item.pi?.trim() === researcher;
+function projectPeriod({ startDate, endDate }) {
+  const dates = [startDate, endDate].filter(Boolean);
+  if (!dates.length) return '';
+  const month = (iso) => {
+    const [year, m] = iso.split('-');
+    return `<time datetime="${escape(iso)}" title="${escape(iso)}">${escape(year)}년 ${Number(m)}월</time>`;
+  };
+  if (!startDate) return month(endDate) + '까지';
+  if (!endDate) return month(startDate) + '부터';
+  if (startDate.slice(0, 7) === endDate.slice(0, 7)) return month(startDate);
+  return dates.map(month).join(' – ');
+}
+
 function projectRow(item) {
-  const period = [item.startDate, item.endDate].filter(Boolean).join(' – ');
-  return record({
-    title: item.title, years: projectYears(item), meta: period, tag: item.role,
-    details: [
-      ['지원 기관', item.agency], ['과제책임자', item.pi],
-      ['지원 금액', Number.isFinite(item.amount) ? `${item.amount.toLocaleString('ko-KR')}원` : '']
-    ]
-  });
+  const lead = isLeadProject(item);
+  const period = projectPeriod(item);
+  const [agency, program] = (item.agency || '').split(/,\s*(.*)/);
+  const [shortName, fullName] = (program || '').split(/\(([A-Za-z]+ [^()]+)\)$/);
+  const title = item.displayTitle?.trim() || item.title;
+  return `<article class="journal-row project-row" data-record data-year="${escape(projectYears(item).join(' '))}"
+      data-keywords="${escape([item.title, item.agency, item.role].filter(Boolean).join(' '))}">
+    <div class="journal-info">
+      <div class="project-source">
+        ${lead ? `<span class="lead-project">${escape(item.pi)} 책임과제</span>` : ''}
+        ${agency ? `<span>${escape(agency)}</span>` : ''}
+        ${shortName ? `<span class="project-program"${fullName ? ` title="${escape(fullName)}"` : ''}>${escape(shortName)}</span>` : ''}
+      </div>
+      <h3 data-title>${escape(title)}</h3>
+      <dl class="record-details">
+        ${!lead && item.pi ? `<div><dt>과제책임자</dt><dd>${escape(item.pi)}</dd></div>` : ''}
+        ${!lead && item.role ? `<div><dt>${escape(researcher)} 역할</dt><dd>${escape(item.role)}</dd></div>` : ''}
+        ${period ? `<div><dt>${item.plannedPeriod ? '계획 기간' : '연구 기간'}</dt><dd>${period}</dd></div>` : ''}
+      </dl>
+    </div>
+  </article>`;
 }
 
 function newsRow(post) {
@@ -378,7 +418,7 @@ function slideMarkup(slide, index) {
       break;
     }
     case 'funding':
-      content = `<div class="slide-content"><div class="funding-grid${funding.length > 3 ? ' slide-item-overflow' : ''}">${funding.map((item) => `<div><strong>${escape(item.amount)}</strong><p>${escape(item.label)}</p></div>`).join('')}</div></div>`;
+      content = `<div class="slide-content"><div class="funding-grid${funding.length > 3 ? ' slide-item-overflow' : ''}">${funding.map((item) => `<div><strong>${escape(item.label)}</strong></div>`).join('')}</div></div>`;
       break;
     case 'partners':
       content = `<div class="slide-content"><div class="partner-grid${partners.length > 4 ? ' slide-item-overflow' : ''}">${partners.map((partner) => `<div>${partner.logo ? photo(partner.logo, partner.name, 'partner-logo') : escape(partner.name)}</div>`).join('')}</div></div>`;
@@ -459,7 +499,8 @@ ${sectionTabs('연구 분야와 과제', ['Topic', 'Project'])}
   </section></div>
 </div>
 ${recordSection({
-  id: 'project', label: '연구과제', entries: projects.sort((a, b) => (b.startDate || '').localeCompare(a.startDate || '')),
+  id: 'project', label: '연구과제', entries: projects.sort((a, b) =>
+    Number(isLeadProject(b)) - Number(isLeadProject(a)) || (b.startDate || '').localeCompare(a.startDate || '') || (b.endDate || '').localeCompare(a.endDate || '')),
   yearsFor: projectYears, yearLabel: '연구 수행 연도', placeholder: '과제명, 기관, 책임자, 역할', render: projectRow
 })}`;
 
@@ -540,21 +581,28 @@ const membersPage = `${hero('Members', 'NEXUS LAB. 구성원')}
   }).join('')}
 </div>`;
 
-const publicationsPage = `${hero('Publications', '학술 논문, 특허 및 학회 활동')}
-${sectionTabs('연구 실적', ['Paper', 'Patent', 'Conference'])}
-${recordSection({
+const publicationPages = [{
+  name: 'Paper', url: '/publications/', description: 'NEXUS LAB. 학술 논문과 게재 당시 JCR 및 IF',
   id: 'paper', label: '논문', unit: '편', entries: papers, yearsFor: (paper) => [paper.year],
   yearLabel: '발행 연도', placeholder: '제목, 저자, 학술지, DOI', render: journalArticle
-})}
-${recordSection({
+}, {
+  name: 'Patent', url: '/publications/patent/', description: 'NEXUS LAB. 특허 출원 및 등록 내역',
   id: 'patent', label: '특허',
   entries: patents.sort((a, b) => (b.registrationDate || b.applicationDate || '').localeCompare(a.registrationDate || a.applicationDate || '')),
   yearsFor: patentDates, yearLabel: '출원 또는 등록 연도', placeholder: '특허명, 발명자, 국가, 번호', render: patentRow
-})}
-${recordSection({
+}, {
+  name: 'Conference', url: '/publications/conference/', description: 'NEXUS LAB. 학회 발표 및 활동',
   id: 'conference', label: '학회', entries: conferences.sort(recent), yearsFor: (item) => [yearOf(item.date)],
   yearLabel: '학회 연도', placeholder: '학회명, 제목, 저자, 장소', render: conferenceRow
-})}`;
+}];
+function publicationPage(current) {
+  const nav = `<nav class="publication-nav" aria-label="연구 실적">
+    ${publicationPages.map(({ id, name, url }) =>
+      `<a href="${url}" data-section="${id}"${id === current.id ? ' aria-current="page"' : ''}>${name}</a>`
+    ).join('\n    ')}
+  </nav>`;
+  return hero('Publications', '', nav) + recordSection(current);
+}
 
 const facilitiesPage = `${hero('Facilities', '연구 장비 및 실험 시설')}
 <section class="container section facilities-section">${heading('Research Equipment')}
@@ -588,7 +636,6 @@ const pages = {
   About: ['국립공주대학교 NEXUS LAB. 연구실 소개와 연구 방향', about],
   Research: ['수소에너지, 에너지 소재, 전기화학 전극, 에너지 시스템 설계 연구와 연구과제', researchPage],
   Members: ['교수와 대학원생, 학부연구생 및 졸업생', membersPage],
-  Publications: ['NEXUS LAB. 학술 논문, 특허 출원과 등록, 학회 발표 및 활동', publicationsPage],
   Facilities: ['NEXUS LAB. 연구 장비 및 실험 시설', facilitiesPage],
   News: ['연구실 공지사항과 사진 갤러리', newsPage],
   Contact: ['연구실 주소, 교수 연락처 및 천안캠퍼스 지도', contact]
@@ -602,6 +649,11 @@ async function save(relative, content) {
 const documents = Object.entries(pages).map(([page, [desc, content]]) =>
   [`.${path(page)}index.html`, shell(page, desc, content)]
 );
+for (const page of publicationPages) {
+  documents.push([`.${page.url}index.html`, shell(`${page.name} | Publications`, page.description, publicationPage(page), {
+    active: 'Publications', url: page.url
+  })]);
+}
 for (const post of sortedPosts) {
   const content = `<article class="container section article">
     ${link(`/news/#${post.category}`, `${board[post.category]} 목록`)}
@@ -651,7 +703,7 @@ for (const entry of await readdir(postsDir, { withFileTypes: true }).catch((erro
 }
 
 await save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[
-  ...menu.map(path), ...sortedPosts.map(postPath)
+  ...menu.map(path), ...publicationPages.slice(1).map((page) => page.url), ...sortedPosts.map(postPath)
 ].map((page) => `\n  <url><loc>${escape(site.siteUrl + page)}</loc></url>`).join('')}\n</urlset>\n`);
 await save('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
 console.log(`정적 메뉴 ${menu.length}개, 게시글 ${sortedPosts.length}개 생성 완료`);
