@@ -172,6 +172,11 @@ function paperImage(paper) {
   return photo(paper.preview, `${paper.journal} 논문 첫 페이지`, 'paper-image');
 }
 
+function paperLink(url, label, className = 'text-link', showArrow = false) {
+  const arrow = showArrow ? ' <span aria-hidden="true">↗</span>' : '';
+  return `<a class="${className}" href="${escape(validExternal(url))}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)} (새 창에서 열기)">${escape(label)}${arrow}</a>`;
+}
+
 function paperCard(paper, { showCaption = true } = {}) {
   const external = paper.url || (paper.doi && `https://doi.org/${paper.doi}`);
   return `<article class="paper" data-paper data-year="${escape(paper.year)}">
@@ -179,8 +184,8 @@ function paperCard(paper, { showCaption = true } = {}) {
     <div><p class="meta">${escape(paper.journal)} · ${escape(paper.year)}</p>
     <h3 data-title>${escape(paper.title)}</h3>
     <p data-authors>${escape(paper.authors.join(', '))}</p>
-    ${paper.doi ? `<p class="doi">DOI ${link(validExternal(`https://doi.org/${paper.doi}`), paper.doi)}</p>` : ''}
-    <div class="button-group">${external ? link(validExternal(external), '논문 원문 보기', 'button outline') : ''}
+    ${paper.doi ? `<p class="doi">DOI ${paperLink(`https://doi.org/${paper.doi}`, paper.doi)}</p>` : ''}
+    <div class="button-group">${external ? paperLink(external, '논문 원문 보기', 'button outline') : ''}
     ${paper.coverUrl ? link(validExternal(paper.coverUrl), '학술지 표지 보기', 'button outline') : ''}</div></div>
   </article>`;
 }
@@ -209,10 +214,9 @@ function journalArticle(paper) {
     paper.issue && `No. ${paper.issue}`,
     paper.pages && `pp. ${paper.pages}`
   ].filter(Boolean).join(', ');
-  const articleLink = (url, label) => `<a class="text-link journal-link" href="${escape(validExternal(url))}">${label} <span aria-hidden="true">↗</span></a>`;
   const links = [
-    external ? articleLink(external, 'View Publication') : '',
-    paper.coverUrl ? articleLink(paper.coverUrl, '학술지 표지 보기') : ''
+    external ? paperLink(external, 'View Publication', 'text-link journal-link', true) : '',
+    paper.coverUrl ? `<a class="text-link journal-link" href="${escape(validExternal(paper.coverUrl))}">학술지 표지 보기 <span aria-hidden="true">↗</span></a>` : ''
   ].filter(Boolean);
   const hasImage = paper.cover || paper.preview;
   return `<article class="journal-row${hasImage ? ' journal-with-image' : ''}" data-paper data-record data-year="${escape(paper.year)}">
@@ -225,7 +229,7 @@ function journalArticle(paper) {
       <p class="journal-authors" data-authors>${authorList(paper.authors)}</p>
       ${paper.doi || paper.date ? `<p class="journal-doi">
         ${paper.date ? `<span>게재일 ${dateLabel(paper.date)}</span>` : ''}
-        ${paper.doi ? `<span>DOI ${link(validExternal(`https://doi.org/${paper.doi}`), paper.doi)}</span>` : ''}
+        ${paper.doi ? `<span>DOI ${paperLink(`https://doi.org/${paper.doi}`, paper.doi)}</span>` : ''}
       </p>` : ''}
 ${links.length ? `<div class="journal-links">${links.join('')}</div>` : ''}
     </div>
@@ -234,12 +238,6 @@ ${hasImage ? `<figure class="journal-figure">
       ${paper.cover ? '<figcaption>표지 논문</figcaption>' : ''}
     </figure>` : ''}
   </article>`;
-}
-
-function sectionTabs(label, names) {
-  return `<nav class="container section-tabs" aria-label="${label}" data-tabs>
-    ${names.map((name) => `<a id="tab_${name.toLowerCase()}" href="#${name.toLowerCase()}">${name}</a>`).join('')}
-  </nav>`;
 }
 
 const yearOf = (date) => date?.slice(0, 4);
@@ -261,7 +259,7 @@ function recordSection({ id, label, unit = '건', entries, yearsFor, yearLabel, 
         ${years.map((year) => `<option value="${year}">${displayYear(year)}</option>`).join('')}</select>`
     : `<fieldset class="year-filter"><legend class="sr-only">${yearLabel}</legend><div>${yearOptions(years, displayYear)}</div></fieldset>`;
   return `<section class="container section publication-section" data-panel id="${id}">
-    <h2 class="${id === 'project' ? 'panel-heading' : 'sr-only'}">${label}</h2>
+    <h2 class="sr-only">${label}</h2>
     <form class="filters" data-publication-filter data-archive-year="${archiveYear}" hidden role="search" aria-label="${label} 검색">
       ${yearControl}
       <div class="journal-query">
@@ -490,19 +488,20 @@ const about = `${hero('About', '연구실 소개 및 연구 목표')}
   </section>` : ''}
 </div>`;
 
-const researchPage = `${hero('Research', '소재와 계면에서 에너지 시스템까지')}
-${sectionTabs('연구 분야와 과제', ['Topic', 'Project'])}
-<div data-panel id="topic">
+const researchPages = [{
+  id: 'topic', name: 'Topic', url: '/research/', description: '수소에너지, 에너지 소재, 전기화학 전극, 에너지 시스템 설계 연구',
+  content: `<div id="topic">
   <section class="container section research-section">${heading('Research Areas')}${researchGrid()}</section>
   <div class="muted-section"><section class="container section">${heading('Scientific Focus')}
     <div class="focus-grid">${focus.map(({ title, detail }) => `<article><h3>${escape(title)}</h3><p>${escape(detail)}</p></article>`).join('')}</div>
   </section></div>
-</div>
-${recordSection({
+</div>`
+}, {
+  name: 'Project', url: '/research/project/', description: 'NEXUS LAB. 연구과제와 참여 역할 및 연구 기간',
   id: 'project', label: '연구과제', entries: projects.sort((a, b) =>
     Number(isLeadProject(b)) - Number(isLeadProject(a)) || (b.startDate || '').localeCompare(a.startDate || '') || (b.endDate || '').localeCompare(a.endDate || '')),
   yearsFor: projectYears, yearLabel: '연구 수행 연도', placeholder: '과제명, 기관, 책임자, 역할', render: projectRow
-})}`;
+}];
 
 const profileText = (value) => typeof value === 'string' ? value.trim() : '';
 
@@ -595,13 +594,19 @@ const publicationPages = [{
   id: 'conference', label: '학회', entries: conferences.sort(recent), yearsFor: (item) => [yearOf(item.date)],
   yearLabel: '학회 연도', placeholder: '학회명, 제목, 저자, 장소', render: conferenceRow
 }];
-function publicationPage(current) {
-  const nav = `<nav class="publication-nav" aria-label="연구 실적">
-    ${publicationPages.map(({ id, name, url }) =>
+
+const pageGroups = [
+  { title: 'Research', navClass: 'research-nav', label: '연구 분야와 과제', pages: researchPages },
+  { title: 'Publications', navClass: 'publication-nav', label: '연구 실적', pages: publicationPages }
+];
+
+function sectionPage({ title, navClass, label, pages }, current) {
+  const nav = `<nav class="${navClass}" aria-label="${label}">
+    ${pages.map(({ id, name, url }) =>
       `<a href="${url}" data-section="${id}"${id === current.id ? ' aria-current="page"' : ''}>${name}</a>`
     ).join('\n    ')}
   </nav>`;
-  return hero('Publications', '', nav) + recordSection(current);
+  return hero(title, '', nav) + (current.content ?? recordSection(current));
 }
 
 const facilitiesPage = `${hero('Facilities', '연구 장비 및 실험 시설')}
@@ -634,7 +639,6 @@ const contact = `${hero('Contact', '국립공주대학교 NEXUS LAB. 연락처 �
 const pages = {
   Home: [description, home],
   About: ['국립공주대학교 NEXUS LAB. 연구실 소개와 연구 방향', about],
-  Research: ['수소에너지, 에너지 소재, 전기화학 전극, 에너지 시스템 설계 연구와 연구과제', researchPage],
   Members: ['교수와 대학원생, 학부연구생 및 졸업생', membersPage],
   Facilities: ['NEXUS LAB. 연구 장비 및 실험 시설', facilitiesPage],
   News: ['연구실 공지사항과 사진 갤러리', newsPage],
@@ -649,10 +653,12 @@ async function save(relative, content) {
 const documents = Object.entries(pages).map(([page, [desc, content]]) =>
   [`.${path(page)}index.html`, shell(page, desc, content)]
 );
-for (const page of publicationPages) {
-  documents.push([`.${page.url}index.html`, shell(`${page.name} | Publications`, page.description, publicationPage(page), {
-    active: 'Publications', url: page.url
-  })]);
+for (const group of pageGroups) {
+  for (const page of group.pages) {
+    documents.push([`.${page.url}index.html`, shell(`${page.name} | ${group.title}`, page.description, sectionPage(group, page), {
+      active: group.title, url: page.url
+    })]);
+  }
 }
 for (const post of sortedPosts) {
   const content = `<article class="container section article">
@@ -703,7 +709,7 @@ for (const entry of await readdir(postsDir, { withFileTypes: true }).catch((erro
 }
 
 await save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[
-  ...menu.map(path), ...publicationPages.slice(1).map((page) => page.url), ...sortedPosts.map(postPath)
+  ...menu.map(path), ...pageGroups.flatMap(({ pages }) => pages.slice(1).map((page) => page.url)), ...sortedPosts.map(postPath)
 ].map((page) => `\n  <url><loc>${escape(site.siteUrl + page)}</loc></url>`).join('')}\n</urlset>\n`);
 await save('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
 console.log(`정적 메뉴 ${menu.length}개, 게시글 ${sortedPosts.length}개 생성 완료`);
