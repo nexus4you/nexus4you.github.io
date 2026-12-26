@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "title": "니켈을 포함한 3원계 비귀금속 합금으로 이루어진 수소산화반응촉매",
+      "inventors": [
+        "김용태",
+        "유상훈"
+      ],
+      "country": "대한민국",
+      "status": "등록",
+      "applicationNumber": "10-2021-0075211",
+      "applicationDate": "2021-06-10",
+      "registrationNumber": "10-2609723",
+      "registrationDate": "2023-11-30"
+    },
+    {
+      "title": "텅스텐 옥사이드가 코팅된 전극막접합체를 포함하는 고분자전해질막연료전지 및 제조방법",
+      "inventors": [
+        "김용태",
+        "유상훈",
+        "강혜수"
+      ],
+      "country": "대한민국",
+      "status": "등록",
+      "applicationNumber": "10-2021-0075212",
+      "applicationDate": "2021-06-10",
+      "registrationNumber": "10-2656800",
+      "registrationDate": "2024-04-08"
+    },
+    {
+      "title": "연료전지용 SMSI 및 수소 스필오버-기반 촉매, 이를 포함하는 연료전지용 전극 및 이를 포함하는 막전극접합체",
+      "inventors": [
+        "김용태",
+        "유상훈",
+        "정상문"
+      ],
+      "country": "대한민국",
+      "status": "등록",
+      "applicationNumber": "10-2021-0130659",
+      "applicationDate": "2021-10-01",
+      "registrationNumber": "10-2659121",
+      "registrationDate": "2024-04-16"
+    },
+    {
+      "title": "酸化タングステンコーティング部品を含む高分子電解質膜燃料電池及びその製造方法",
+      "inventors": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You",
+        "Hyesu Kang"
+      ],
+      "country": "일본",
+      "status": "등록",
+      "applicationNumber": "JP-Application No.2023-573638",
+      "applicationDate": "2022-05-13",
+      "registrationNumber": "JP,7756946,B",
+      "registrationDate": "2025-10-10"
+    },
+    {
+      "title": "燃料電池及び水電解装置",
+      "inventors": [
+        "Sang-Hoon You",
+        "Yong-Tae Kim"
+      ],
+      "country": "일본",
+      "status": "등록",
+      "applicationNumber": "JP-Application No.2024-031971",
+      "applicationDate": "2024-03-04",
+      "registrationNumber": "JP,7756952,B",
+      "registrationDate": "2025-10-10"
+    },
+    {
+      "title": "쇼트키 접합 형태의 선택적 산화환원반응용 전기화학촉매",
+      "inventors": [
+        "유상훈",
+        "김용태"
+      ],
+      "country": "대한민국",
+      "status": "등록",
+      "applicationNumber": "10-2023-0043384",
+      "applicationDate": "2023-04-03",
+      "registrationNumber": "10-2932365",
+      "registrationDate": "2026-02-24"
+    },
+    {
+      "title": "POLYMER ELECTROLYTE MEMBRANE FUEL CELL COMPRISING TUNGSTEN OXIDE COATED PART AND METHOD FOR MANUFACTURING SAME",
+      "inventors": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You",
+        "Hyesu Kang"
+      ],
+      "country": "미국",
+      "status": "출원",
+      "applicationNumber": "US-Application No.18/140,734",
+      "applicationDate": "2023-04-28"
+    },
+    {
+      "title": "POLYMER ELECTROLYTE MEMBRANE FUEL CELL COMPRISING TUNGSTEN OXIDE COATED PART AND METHOD FOR MANUFACTURING SAME",
+      "inventors": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You",
+        "Hyesu Kang"
+      ],
+      "country": "유럽",
+      "status": "출원",
+      "applicationNumber": "EP-Application No.EP22820426.9",
+      "applicationDate": "2023-11-23"
+    },
+    {
+      "title": "Selective Electrochemical Redox Catalyst With Schottky Conjunction",
+      "inventors": [
+        "Sang-Hoon You",
+        "Yong-Tae Kim"
+      ],
+      "country": "미국",
+      "status": "출원",
+      "applicationNumber": "US-Application No.18/369,252",
+      "applicationDate": "2023-09-18"
+    },
+    {
+      "title": "Selective Electrochemical Redox Catalyst With Schottky Conjunction",
+      "inventors": [
+        "Sang-Hoon You",
+        "Yong-Tae Kim"
+      ],
+      "country": "유럽",
+      "status": "출원",
+      "applicationNumber": "EP-Application No.EP24163552.3",
+      "applicationDate": "2024-03-14"
+    },
+    {
+      "title": "연료전지 단일 셀에서 외부도선 상의 쇼트키 다이오드를 통한 역전류 차단 시스템",
+      "inventors": [
+        "유상훈",
+        "김용태"
+      ],
+      "country": "대한민국",
+      "status": "출원",
+      "applicationNumber": "10-2025-0022068",
+      "applicationDate": "2025-02-20"
+    }
+  ]
+}

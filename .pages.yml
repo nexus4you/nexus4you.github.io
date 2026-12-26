@@ -166,8 +166,8 @@ content:
             label: "연구 분야 주소 ID"
             type: "string"
             required: true
-            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-            description: "영문 소문자, 숫자, 하이픈만 사용하세요. 수정하면 공개 주소가 바뀝니다."
+            pattern: "^(?!(?:topic|project)$)[a-z0-9]+(?:-[a-z0-9]+)*$"
+            description: "영문 소문자, 숫자, 하이픈만 사용하세요. topic과 project는 탭 주소로 사용 중입니다. 수정하면 공개 주소가 바뀝니다."
           - name: "name"
             label: "연구 분야명"
             type: "string"
@@ -198,6 +198,50 @@ content:
             label: "설명"
             type: "text"
             required: true
+  - name: "projects"
+    label: "연구과제 목록"
+    type: "file"
+    path: "data/projects.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "과제"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: "title"
+            label: "과제명"
+            type: "string"
+            required: true
+          - name: "agency"
+            label: "발주기관 및 사업명"
+            type: "string"
+          - name: "pi"
+            label: "과제책임자"
+            type: "string"
+          - name: "role"
+            label: "참여 역할"
+            type: "string"
+          - name: "startDate"
+            label: "연구 시작일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "endDate"
+            label: "연구 종료일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "amount"
+            label: "지원금액 (원)"
+            type: "number"
+            options:
+              min: 0
   - name: "members"
     label: "연구실 구성원"
     type: "file"
@@ -333,7 +377,7 @@ content:
             label: "졸업 후 진로"
             type: "text"
   - name: "publications"
-    label: "논문 및 연구 실적"
+    label: "학술 논문"
     type: "file"
     path: "data/publications.json"
     format: "json"
@@ -351,11 +395,19 @@ content:
             type: "string"
             required: true
           - name: "authors"
-            label: "저자"
+            label: "전체 저자"
             type: "string"
             required: true
             list:
               min: 1
+          - name: "leadAuthors"
+            label: "주저자"
+            type: "string"
+            list: true
+          - name: "correspondingAuthors"
+            label: "교신저자"
+            type: "string"
+            list: true
           - name: "journal"
             label: "학술지"
             type: "string"
@@ -368,11 +420,41 @@ content:
               min: 1900
               max: 9999
           - name: "date"
-            label: "출판일"
+            label: "게재일"
             type: "date"
             default: ""
             options:
               format: "yyyy-MM-dd"
+          - name: "volume"
+            label: "권"
+            type: "string"
+          - name: "issue"
+            label: "호"
+            type: "string"
+          - name: "pages"
+            label: "페이지"
+            type: "string"
+          - name: "jcrPercentile"
+            label: "게재 당시 JCR 백분위 (%)"
+            description: "0부터 100까지의 백분위를 입력하세요. 96.67을 입력하면 상위 3.33%로 표시됩니다."
+            type: "number"
+            options:
+              min: 0
+              max: 100
+          - name: "impactFactor"
+            label: "게재 당시 영향력 지수 (IF)"
+            type: "number"
+            options:
+              min: 0
+          - name: "issn"
+            label: "ISSN"
+            type: "string"
+          - name: "publisher"
+            label: "발행처"
+            type: "string"
+          - name: "publisherCountry"
+            label: "발행 국가"
+            type: "string"
           - name: "doi"
             label: "DOI"
             type: "string"
@@ -395,6 +477,102 @@ content:
           - name: "preview"
             label: "논문 첫 페이지 이미지"
             type: "image"
+  - name: "patents"
+    label: "특허"
+    type: "file"
+    path: "data/patents.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "특허"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{country} · {title}"
+        fields:
+          - name: "title"
+            label: "특허명"
+            type: "string"
+            required: true
+          - name: "inventors"
+            label: "발명자"
+            type: "string"
+            required: true
+            list:
+              min: 1
+          - name: "country"
+            label: "출원 국가 또는 지역"
+            type: "string"
+            required: true
+          - name: "status"
+            label: "출원·등록 구분"
+            type: "select"
+            required: true
+            options:
+              values: ["출원", "등록"]
+          - name: "applicationNumber"
+            label: "출원번호"
+            type: "string"
+            required: true
+          - name: "applicationDate"
+            label: "출원일"
+            type: "date"
+            required: true
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "registrationNumber"
+            label: "등록번호"
+            type: "string"
+          - name: "registrationDate"
+            label: "등록일"
+            type: "date"
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+  - name: "conferences"
+    label: "학회"
+    type: "file"
+    path: "data/conferences.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "학회"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{conference} {type}"
+        fields:
+          - name: "conference"
+            label: "학회명"
+            type: "string"
+            required: true
+          - name: "date"
+            label: "학회 또는 발표 일자"
+            type: "date"
+            required: true
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "location"
+            label: "개최지"
+            type: "string"
+          - name: "organizer"
+            label: "주최기관"
+            type: "string"
+          - name: "title"
+            label: "발표 제목"
+            type: "string"
+          - name: "type"
+            label: "발표 유형"
+            description: "포스터는 Poster, 구두 발표는 Oral로 입력하세요."
+            type: "string"
+          - name: "authors"
+            label: "저자"
+            type: "string"
+            list: true
   - name: "notice"
     label: "공지사항"
     type: "file"
