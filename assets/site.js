@@ -1,4 +1,39 @@
-const mobileNavigation = window.matchMedia('(max-width: 900px)');
+const languageSwitch = document.querySelector('.language-switch');
+const korean = () => document.documentElement.lang === 'ko';
+const languageFields = [
+  ['[data-ko]', 'textContent', 'ko'],
+  ['[data-placeholder-ko]', 'placeholder', 'placeholderKo'],
+  ['[data-alt-ko]', 'alt', 'altKo']
+].flatMap(([selector, key, translation]) => [...document.querySelectorAll(selector)].map((node) =>
+  ({ node, key, en: node[key], ko: node.dataset[translation] })
+));
+
+function selectLanguage(lang, clicked = false) {
+  document.documentElement.lang = lang;
+  for (const button of languageSwitch.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  }
+  for (const field of languageFields) field.node[field.key] = field[lang];
+  const url = new URL(location.href);
+  if (clicked || url.searchParams.has('lang')) {
+    try { localStorage.setItem('nexus.lang', lang); } catch { /* Storage may be disabled. */ }
+  }
+  if (clicked) {
+    url.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', url);
+    document.dispatchEvent(new Event('languagechange'));
+  }
+}
+
+if (languageSwitch) {
+  selectLanguage(document.documentElement.lang);
+  languageSwitch.hidden = false;
+  for (const button of languageSwitch.querySelectorAll('button')) {
+    button.addEventListener('click', () => selectLanguage(button.dataset.lang, true));
+  }
+}
+
+const mobileNavigation = window.matchMedia('(max-width: 960px)');
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 
@@ -88,7 +123,7 @@ if (carousel && carousel.querySelectorAll('.slide').length > 1) {
 }
 
 // Retain bookmarks to the former section links.
-const sectionNav = document.querySelector('.research-nav, .publication-nav, .news-nav');
+const sectionNav = document.querySelector('.page-hero nav');
 if (sectionNav) {
   function followSectionHash() {
     const target = [...sectionNav.querySelectorAll('a')].find((a) => a.dataset.section === location.hash.slice(1));
@@ -124,10 +159,14 @@ for (const filter of document.querySelectorAll('[data-publication-filter]')) {
       record.row.hidden = !match;
       visible += Number(match);
     }
-    result.textContent = `${visible} ${result.dataset.label}${visible === 1 ? '' : 's'}`;
+    const label = result.dataset.label;
+    const koLabel = { paper: '논문', patent: '특허', conference: '학회', project: '연구과제' }[label];
+    result.textContent = korean() ? `${koLabel} ${visible}${label === 'paper' ? '편' : '건'}`
+      : `${visible} ${label}${visible === 1 ? '' : 's'}`;
     empty.hidden = visible > 0;
   }
 
+  document.addEventListener('languagechange', update);
   filter.hidden = false;
   filter.addEventListener('submit', (event) => event.preventDefault());
   filter.addEventListener('input', update);
@@ -164,9 +203,29 @@ if (newsFilter) {
       if (!row.hidden) count++;
     }
     emptyNews.hidden = count > 0;
-    emptyNews.textContent = year ? `No posts from ${year}.` : 'No posts yet.';
+    if (year) emptyNews.textContent = korean() ? `${year}년에 등록된 게시글이 없습니다.` : `No posts from ${year}.`;
   }
+  document.addEventListener('languagechange', filterNews);
   newsFilter.hidden = false;
   newsFilter.addEventListener('change', filterNews);
   filterNews();
+}
+
+const lectureControls = document.querySelector('.lecture-controls');
+if (lectureControls) {
+  const course = lectureControls.querySelector('[data-course-filter]');
+  const rows = document.querySelectorAll('[data-lecture-year]');
+  const empty = document.querySelector('[data-lecture-empty]');
+  function filterLectures() {
+    const year = lectureControls.querySelector('input:checked')?.value;
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = (year && row.dataset.lectureYear !== year) || (course?.value && row.dataset.course !== course.value) || false;
+      if (!row.hidden) count++;
+    }
+    if (empty) empty.hidden = count > 0;
+  }
+  for (const control of lectureControls.querySelectorAll('[hidden]')) control.hidden = false;
+  lectureControls.addEventListener('change', filterLectures);
+  filterLectures();
 }

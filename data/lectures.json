@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "year": 2026,
+      "semester": "fall",
+      "title": "유체역학",
+      "titleEn": "Fluid Mechanics",
+      "sections": "03, 04"
+    },
+    {
+      "year": 2026,
+      "semester": "fall",
+      "title": "나노유체역학",
+      "titleEn": "Nanofluidics",
+      "sections": "01"
+    },
+    {
+      "year": 2026,
+      "semester": "fall",
+      "title": "반도체공정유체",
+      "titleEn": "Fluids in Semiconductor Processing",
+      "sections": "01"
+    },
+    {
+      "year": 2026,
+      "semester": "fall",
+      "title": "캡스톤디자인Ⅰ",
+      "titleEn": "Capstone Design I",
+      "sections": "03"
+    },
+    {
+      "year": 2026,
+      "semester": "spring",
+      "title": "유체역학특론",
+      "titleEn": "Advanced Fluid Mechanics",
+      "sections": "01"
+    },
+    {
+      "year": 2026,
+      "semester": "spring",
+      "title": "유체기계설계",
+      "titleEn": "Fluid Machinery Design",
+      "sections": "01"
+    },
+    {
+      "year": 2026,
+      "semester": "spring",
+      "title": "마이크로나노공학",
+      "titleEn": "Micro and Nano Engineering",
+      "sections": "01"
+    },
+    {
+      "year": 2026,
+      "semester": "spring",
+      "title": "4차산업혁명과미래자동차",
+      "titleEn": "The Fourth Industrial Revolution and Future Vehicles",
+      "sections": "01"
+    }
+  ]
+}

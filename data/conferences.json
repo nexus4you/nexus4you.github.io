@@ -18,7 +18,8 @@
         "Sang Hoon Joo",
         "Yong-Tae Kim"
       ],
-      "location": "Jeju, Korea"
+      "location": "Jeju, Korea",
+      "locationKo": "제주"
     },
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
@@ -33,7 +34,8 @@
         "Sang-Mun Jung",
         "Yong-Tae Kim"
       ],
-      "location": "Busan, Korea"
+      "location": "Busan, Korea",
+      "locationKo": "부산"
     },
     {
       "title": "Enhanced Activity and Stability of Nanoporous PtIr Electrocatalysts for Unitized Regenerative Fuel Cell",
@@ -61,7 +63,8 @@
         "Sang-Mun Jung",
         "Yong-Tae Kim"
       ],
-      "location": "Jeju, Korea"
+      "location": "Jeju, Korea",
+      "locationKo": "제주"
     },
     {
       "conference": "2023 포항 국제수소연료전지 포럼",
@@ -69,7 +72,8 @@
       "organizer": "포항시, 포항테크노파크",
       "organizerEn": "City of Pohang and Pohang Technopark",
       "date": "2023-10-26",
-      "location": "Pohang, Korea"
+      "location": "Pohang, Korea",
+      "locationKo": "포항"
     },
     {
       "title": "Enhancing Durability of Automotive Fuel Cells via Selective Electrical Conductivity induced by Tungsten Oxide Layer coated directly on Membrane Electrode Assembly",
@@ -83,7 +87,8 @@
         "Sang-Hoon You",
         "Yong-Tae Kim"
       ],
-      "location": "Busan, Korea"
+      "location": "Busan, Korea",
+      "locationKo": "부산"
     },
     {
       "conference": "2025 한국전기화학회 수소 산업기술 심포지엄",
@@ -91,7 +96,8 @@
       "organizer": "한국전기화학회",
       "organizerEn": "Korean Electrochemical Society",
       "date": "2025-02-21",
-      "location": "Seoul, Korea"
+      "location": "Seoul, Korea",
+      "locationKo": "서울"
     },
     {
       "title": "Enhancing durability of automotive fuel cells via selective electrical conductivity induced by tungsten oxide layer coated directly on membrane electrode assembly",
@@ -117,7 +123,8 @@
         "Sang-Hoon You",
         "Yong-Tae Kim"
       ],
-      "location": "Jeju, Korea"
+      "location": "Jeju, Korea",
+      "locationKo": "제주"
     },
     {
       "title": "Enhancing Durability of Automotive Fuel Cells via Selective Electrical Conductivity induced by Tungsten Oxide Layer coated directly on Membrane Electrode Assembly",
@@ -131,7 +138,8 @@
         "Sang-Hoon You",
         "Yong-Tae Kim"
       ],
-      "location": "Jeju, Korea"
+      "location": "Jeju, Korea",
+      "locationKo": "제주"
     }
   ]
 }

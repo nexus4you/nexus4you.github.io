@@ -545,7 +545,8 @@ content:
             type: "string"
             pattern: "^https://[^ ]+$"
           - name: "featured"
-            label: "주요 논문에 표시"
+            label: "홈 상단 슬라이드에 표시"
+            description: "홈 중간의 Featured Publications는 최근 두 게재 연도의 JCR 순위, IF, 게재일을 기준으로 3편을 자동 선정합니다."
             type: "boolean"
           - name: "cover"
             label: "학술지 표지"
@@ -654,6 +655,10 @@ content:
           - name: "location"
             label: "개최지"
             type: "string"
+          - name: "locationKo"
+            label: "개최지 (한글)"
+            type: "string"
+            description: "국문 학회명과 함께 한글 지명을 표시할 때 입력하세요. 기존 개최지 표기는 그대로 두세요."
           - name: "organizer"
             label: "주최기관"
             type: "string"
@@ -663,6 +668,10 @@ content:
           - name: "title"
             label: "발표 제목"
             type: "string"
+          - name: "titleEn"
+            label: "발표 제목 (영문)"
+            type: "string"
+            description: "발표 제목에는 원제를 그대로 두고, 원제가 한국어일 때만 이곳에 영문 번역을 입력하세요."
           - name: "type"
             label: "발표 유형"
             description: "포스터는 Poster, 구두 발표는 Oral로 입력하세요."
@@ -671,6 +680,44 @@ content:
             label: "저자"
             type: "string"
             list: true
+  - name: "hot-news"
+    label: "국립공주대 HOT 뉴스"
+    type: "file"
+    path: "data/hot-news.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "확인한 기사"
+        description: "학교 HOT 뉴스에서 직접 확인한 기사를 추가하거나 제목과 날짜를 정정할 수 있습니다. 같은 번호의 자동 수집 기사보다 우선합니다."
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} · {title}"
+        fields:
+          - name: "id"
+            label: "학교 기사 번호"
+            type: "string"
+            pattern: "^[0-9]{1,12}$"
+            required: true
+            description: "원문 링크에서 /artclView.do 바로 앞의 숫자입니다."
+          - name: "date"
+            label: "학교 게시일"
+            type: "date"
+            required: true
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "title"
+            label: "기사 제목"
+            type: "string"
+            required: true
+      - name: "excluded"
+        label: "숨길 학교 기사 번호"
+        description: "여기에 번호를 추가하면 자동 수집 기사와 확인한 기사 모두 홈페이지에서 숨겨집니다."
+        type: "string"
+        pattern: "^[0-9]{1,12}$"
+        list: true
   - name: "notice"
     label: "공지사항"
     type: "file"
@@ -877,3 +924,100 @@ content:
           - name: "logo"
             label: "기관 로고"
             type: "image"
+  - name: "lectures"
+    label: "강의 정보"
+    type: "file"
+    path: "data/lectures.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "개설 강의"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year} · {semester} · {title}"
+        fields:
+          - name: "year"
+            label: "개설 연도"
+            type: "number"
+            required: true
+            options:
+              min: 1900
+              max: 9999
+          - name: "semester"
+            label: "학기"
+            type: "select"
+            required: true
+            options:
+              values:
+                - value: "spring"
+                  label: "1학기"
+                - value: "summer"
+                  label: "여름 계절학기"
+                - value: "fall"
+                  label: "2학기"
+                - value: "winter"
+                  label: "겨울 계절학기"
+          - name: "title"
+            label: "교과목명"
+            type: "string"
+            required: true
+          - name: "titleEn"
+            label: "교과목명 (영문)"
+            type: "string"
+          - name: "code"
+            label: "교과목 코드"
+            type: "string"
+          - name: "sections"
+            label: "분반"
+            type: "string"
+            description: "분반 번호만 입력하세요. 여러 분반은 03, 04처럼 쉼표로 구분하세요."
+          - name: "syllabusUrl"
+            label: "강의계획서 링크"
+            type: "string"
+            pattern: "^https://[^ ]+$"
+  - name: "lecture-board"
+    label: "강의 게시판"
+    type: "file"
+    path: "data/lecture-board.json"
+    format: "json"
+    fields:
+      - name: "items"
+        label: "공개 강의 공지"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} · {title}"
+        fields:
+          - name: "date"
+            label: "게시일"
+            type: "date"
+            required: true
+            default: ""
+            options:
+              format: "yyyy-MM-dd"
+          - name: "course"
+            label: "교과목명"
+            type: "string"
+            description: "강의 정보와 같은 교과목명을 입력하세요. 전체 공지는 비워 두세요."
+          - name: "title"
+            label: "제목"
+            type: "string"
+            required: true
+          - name: "titleEn"
+            label: "제목 (영문)"
+            type: "string"
+          - name: "body"
+            label: "공지 내용"
+            type: "text"
+            required: true
+            description: "홈페이지에 공개되며 줄바꿈이 유지됩니다."
+          - name: "bodyEn"
+            label: "공지 내용 (영문)"
+            type: "text"
+          - name: "resourceUrl"
+            label: "강의 자료 링크"
+            type: "string"
+            pattern: "^https://[^ ]+$"
