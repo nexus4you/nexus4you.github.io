@@ -83,23 +83,25 @@ for (const post of posts) {
   slugs.add(post.slug);
 }
 
-const logo = await brandIcons(root, asset(site.labLogo || "nexus-symbol.svg"));
-const brand = (src) => `<a class="brand" href="/" aria-label="${escape(site.university)} ${escape(site.name)} 홈">
+const logo = await brandIcons(root, asset(site.labLogo || "Symbol_og.png"));
+const brand = (src, wordmark) => `<a class="brand" href="/" aria-label="${escape(site.university)} ${escape(site.name)} 홈">
   <img src="${src}" width="42" height="42" alt="">
   <span class="brand-rule"></span>
-  <span>${site.name === 'NEXUS LAB.' ? '<strong>NE<b>X</b>US LAB.</strong>' : `<strong>${escape(site.name)}</strong>`}<small>KONGJU NATIONAL UNIVERSITY</small></span>
+  <span>${wordmark && site.name === 'NEXUS LAB.'
+    ? `<span class="brand-wordmark"><img src="${wordmark}" width="1941" height="829" alt=""></span>`
+    : `<strong>${escape(site.name)}</strong>`}<small>KONGJU NATIONAL UNIVERSITY</small></span>
 </a>`;
 
 function header(active) {
   return `<a class="skip" href="#main">본문 바로가기</a>
-  <header class="site-header"><div class="container header-inner">${brand(logo.source)}
+  <header class="site-header"><div class="container header-inner">${brand(logo.source, logo.wordmark)}
     <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>메뉴 <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="주 메뉴">${menu.map((name) => `<a href="${path(name)}"${name === active ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
   </div></header>`;
 }
 
 const footer = `<footer class="site-footer"><div class="container footer-main">
-  <div>${brand(logo.footer)}<p>${escape(site.fullName)}</p></div>
+  <div>${brand(logo.footer, logo.footerWordmark)}<p>${escape(site.fullName)}</p></div>
   <div><strong>국립공주대학교 천안캠퍼스</strong><p>${escape(site.contact.address)}</p>${link('/contact/', '연락처 및 오시는 길')}</div>
 </div><div class="container footer-bottom">© ${escape(site.name)} · Kongju National University</div></footer>`;
 

@@ -60,12 +60,18 @@ button { cursor: pointer; }
 .site-header { color: var(--ink); position: sticky; top: 0; z-index: 5; background: white; border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; flex: none; align-items: center; gap: 12px; text-decoration: none; line-height: 1.04; }
-.brand > img { object-fit: contain; }
+.brand > img { object-fit: contain; width: var(--symbol-size, 42px); height: var(--symbol-size, 42px); }
 .brand strong { display: block; font-size: 25px; letter-spacing: -.015em; font-weight: var(--weight-semibold); white-space: nowrap; }
-.brand b { color: var(--ink-green); font-weight: inherit; }
 .brand small { display: block; font-size: 9px; margin-top: 6px; letter-spacing: .045em; font-weight: 400; }
 .brand-rule { background: var(--line); width: 1px; height: 30px; }
-.lab-logo { max-width: 155px; max-height: 34px; object-fit: contain; }
+/* Both original PNGs share the same lettering. Keep the footer tagline as editable text. */
+.brand-wordmark { display: block; width: 153px; aspect-ratio: 1433 / 341; overflow: hidden; }
+.brand-wordmark img {
+  max-width: none;
+  width: calc(100% * 1941 / 1433);
+  height: auto;
+  transform: translate(calc(-100% * 265 / 1941), calc(-100% * 199 / 829));
+}
 #navigation { display: flex; align-items: stretch; gap: clamp(15px, 2vw, 28px); }
 #navigation a { position: relative; display: grid; place-items: center; min-height: 82px; text-decoration: none; font-size: 15px; font-weight: var(--weight-medium); white-space: nowrap; }
 #navigation a:hover, #navigation [aria-current="page"] { color: var(--ink-green); }
@@ -75,9 +81,9 @@ button { cursor: pointer; }
 .home-hero { background: var(--navy); color: white; }
 .carousel-inner { position: relative; }
 .slide-stage { min-width: 0; }
-.site-header .brand > img { width: 47px; height: 47px; }
+.site-header .brand { --symbol-size: 47px; }
 .site-header .brand strong { font-size: 28px; }
-.site-header .lab-logo { max-width: 169px; max-height: 38px; }
+.brand:has(.brand-wordmark) { --symbol-size: 56px; }
 .slide { height: clamp(390px, 32vw, 450px); padding-block: 40px 22px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 18px; }
 .slide-heading { position: relative; }
 .slide-heading .eyebrow { position: absolute; bottom: 100%; margin-bottom: 5px; }
@@ -211,7 +217,7 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
 .map { display: block; width: 100%; height: 100%; min-height: 355px; border: 1px solid var(--line); border-radius: 6px; background: var(--light); }
 .site-footer { background: var(--navy); color: #c0cddd; }
 .site-footer .brand { color: white; }
-.site-footer .brand b, .site-footer a.text-link { color: var(--emerald); }
+.site-footer a.text-link { color: var(--emerald); }
 .site-footer .brand-rule { background: #4c5b6e; }
 
 .footer-main { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 22px; padding-block: 38px; font-size: .9375rem; font-weight: 400; line-height: 1.65; }
@@ -224,9 +230,11 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
   .header-inner { min-height: 72px; }
   #navigation { gap: 15px; }
   #navigation a { min-height: 71px; }
-  .brand { gap: 9px; }
+  .brand { gap: 9px; --symbol-size: 34px; }
   .brand strong { font-size: 22px; }
-  .brand > img { width: 34px; height: 34px; }
+  .brand:has(.brand-wordmark) { --symbol-size: 48px; }
+  .brand-wordmark { width: 140px; }
+  .brand:has(.brand-wordmark) small { font-size: 8.25px; margin-top: 4px; }
   .home-research, .goal-grid, .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
@@ -234,7 +242,8 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
   .header-inner .brand, .menu-toggle { margin-block: 12px; }
   #navigation { flex-basis: 100%; flex-wrap: wrap; gap: 0 20px; border-top: 1px solid var(--line); }
   #navigation a { min-height: 44px; }
-  .site-header .brand > img { width: 39px; height: 39px; }
+  .site-header .brand { --symbol-size: 39px; }
+  .site-header .brand:has(.brand-wordmark) { --symbol-size: 48px; }
   .site-header .brand strong { font-size: 25px; }
   .research-card { grid-template-columns: 57% 43%; }
 }
@@ -268,6 +277,9 @@ figcaption { color: var(--muted); margin-top: 5px; font-size: .81rem; }
   .map { min-height: 280px; }
 }
 @media (max-width: 360px) {
+  .site-header .brand:has(.brand-wordmark) { --symbol-size: 43px; gap: 6px; }
+  .site-header .brand-wordmark { width: 123px; }
+  .site-header .brand:has(.brand-wordmark) small { font-size: 7.25px; }
   .slide { height: 488px; }
   .slide-heading :is(h1, h2) { font-size: 25px; }
   .hero-art { width: min(100%, 230px); }
