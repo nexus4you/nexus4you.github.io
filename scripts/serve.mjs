@@ -38,7 +38,7 @@ createServer(async (request, response) => {
     const pathname = decodeURIComponent(url.pathname);
     const segments = pathname.split('/').filter(Boolean);
     if (segments.some((part) => part.startsWith('.') || part.includes('\\')) || ![
-      undefined, 'about', 'research', 'members', 'publications', 'facilities',
+      undefined, 'about', 'research', 'members', 'publications', 'lecture', 'facilities',
       'news', 'contact', 'posts', 'assets', 'index.html', '404.html', 'sitemap.xml', 'robots.txt'
     ].includes(segments[0])) throw new Error('Not public');
 

@@ -1,3 +1,6 @@
+import { featuredPublications } from './featured.mjs';
+import { hotNews, articleUrl } from './hot-news.mjs';
+import { lecturePages } from './lectures.mjs';
 import { brandIcons } from './brand-icons.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
@@ -7,7 +10,9 @@ async function versionedAsset(name) {
   const bytes = await readFile(new URL(`assets/${name}`, root));
   return `/assets/${name}?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}`;
 }
-const [stylesheet, script] = await Promise.all(['site.css', 'site.js'].map(versionedAsset));
+const [stylesheet, script, featuredStyles, featuredScript] = await Promise.all(
+  ['site.css', 'site.js', 'featured.css', 'featured.js'].map(versionedAsset)
+);
 const read = async (name) => JSON.parse(await readFile(new URL(`data/${name}.json`, root), 'utf8'));
 const readList = async (name) => (await read(name)).items ?? [];
 const [site, researchData, members, alumni, publications, notice, gallery, facilities, funding, partners, slideSettings] =
@@ -19,6 +24,7 @@ const [site, researchData, members, alumni, publications, notice, gallery, facil
   ]);
 const { items: research = [], focus = [] } = researchData;
 const [patents, conferences, projectData] = await Promise.all([readList('patents'), readList('conferences'), read('projects')]);
+const [courses, lecturePosts] = await Promise.all([readList('lectures'), readList('lecture-board')]);
 const { items: projects = [] } = projectData;
 const researcher = projectData.researcher?.trim() || '';
 members.push(...alumni.map((person) => ({ ...person, category: 'alumni' })));
@@ -27,13 +33,8 @@ const posts = [
   ...gallery.map((post) => ({ ...post, category: 'gallery' }))
 ];
 
-const menu = ['Home', 'About', 'Research', 'Members', 'Publications', 'Facilities', 'News', 'Contact'];
+const menu = ['Home', 'Research', 'Members', 'Publications', 'Lecture', 'Facilities', 'News', 'Contact'];
 const groups = { professor: 'Professor', graduate: 'Graduate Students', undergraduate: 'Undergraduate Researchers', alumni: 'Alumni' };
-const board = {
-  notice: { name: 'Notice', url: '/news/', title: 'Notice & News', description: 'Announcements from NEXUS LAB.', emptyLabel: 'No notices yet.' },
-  gallery: { name: 'Gallery', url: '/news/gallery/', title: 'Photo Gallery', description: 'Photos from NEXUS LAB. events and activities.', emptyLabel: 'No gallery posts yet.' }
-};
-
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]
 );
@@ -42,7 +43,20 @@ function english(item, field) {
   const value = item[field + 'En'];
   return (Array.isArray(value) ? value.length : value?.trim()) ? value : item[field];
 }
+// Switch only translated fragments, keeping the same links, cards and filter state.
+function versions(en, ko, tag = 'span') {
+  if (!ko || en === ko) return en;
+  if (!en) return ko;
+  return `<${tag} data-locale="en" lang="en">${en}</${tag}><${tag} data-locale="ko" lang="ko">${ko}</${tag}>`;
+}
+const bi = (en, ko) => versions(escape(en), escape(ko));
+const cmsText = (item, field) => bi(english(item, field), item[field]);
 const contentLang = (text) => /[가-힣]/.test(text) ? 'ko' : 'en';
+const board = {
+  notice: { name: 'Notice', url: '/news/', title: 'Notice & News', description: 'Announcements from NEXUS LAB.', emptyLabel: bi('No notices yet.', '등록된 공지사항이 없습니다.') },
+  gallery: { name: 'Gallery', url: '/news/gallery/', title: 'Photo Gallery', description: 'Photos from NEXUS LAB. events and activities.', emptyLabel: bi('No gallery posts yet.', '등록된 갤러리 게시글이 없습니다.') }
+};
+
 const referencedImages = new Set();
 function asset(file) {
   const relative = (file ?? '').replace(/^\/assets\/images\//, '');
@@ -54,11 +68,11 @@ function asset(file) {
   referencedImages.add(url);
   return url;
 }
-const photo = (file, alt, className = '', eager = false) => file
-  ? `<img class="${className}" src="${asset(file)}" alt="${escape(alt)}"${contentLang(alt) === 'ko' ? ' lang="ko"' : ''} decoding="async" ${eager ? '' : 'loading="lazy"'}>`
+const photo = (file, alt, className = '', eager = false, altKo = '') => file
+  ? `<img class="${className}" src="${asset(file)}" alt="${escape(alt)}"${altKo && altKo !== alt ? ` data-alt-ko="${escape(altKo)}"` : ''}${contentLang(alt) === 'ko' ? ' lang="ko"' : ''} decoding="async" ${eager ? '' : 'loading="lazy"'}>`
   : `<div class="media-placeholder ${className}" aria-hidden="true">Image unavailable</div>`;
 const path = (name) => name === 'Home' ? '/' : `/${name.toLowerCase()}/`;
-const link = (href, label, type = 'text-link') => `<a class="${type}" href="${escape(href)}">${escape(label)}</a>`;
+const link = (href, label, type = 'text-link', labelKo = '') => `<a class="${type}" href="${escape(href)}">${bi(label, labelKo)}</a>`;
 const validExternal = (value) => {
   const url = new URL(value);
   if (url.protocol !== 'https:') throw new Error(`HTTPS URL 필요: ${value}`);
@@ -68,10 +82,14 @@ const dateLabel = (date) => date ? `<time datetime="${escape(date)}">${escape(da
 const recent = (a, b) => (b.date ?? '').localeCompare(a.date ?? '');
 // Pages CMS adds new entries to the end of each list. Stable sort preserves latest-first ties.
 const sortedPosts = [...posts].reverse().sort(recent);
+const universityNews = await hotNews(await read('hot-news'), site.siteUrl, process.argv.includes('--offline'));
+const newsListings = [...sortedPosts, ...universityNews.map(({ id, title, date }) =>
+  ({ category: 'notice', hotNewsId: id, title, date }))].sort(recent);
 const papers = [...publications].sort((a, b) => b.year - a.year || recent(a, b));
 const featured = papers.filter((paper) => paper.featured);
+const archiveYear = 2023;
 const yearOptions = (years, label = String) => ['', ...years].map((year) =>
-  `<label class="year-option"><input type="radio" name="year" value="${escape(year)}"${year === '' ? ' checked' : ''}><span>${escape(year ? label(year) : 'All')}</span></label>`
+  `<label class="year-option"><input type="radio" name="year" value="${escape(year)}"${year === '' ? ' checked' : ''}><span${!year ? ' data-ko="전체"' : year === archiveYear && label !== String ? ` data-ko="${year}년까지"` : ''}>${escape(year ? label(year) : 'All')}</span></label>`
 ).join('');
 const postPath = (post) => `/posts/${post.slug}/`;
 const description = 'NEXUS LAB. at Kongju National University studies hydrogen energy, electrochemistry, energy materials and systems.';
@@ -82,7 +100,7 @@ for (const [label, entries, key, allowed] of [
 ]) {
   for (const entry of entries) if (!Object.hasOwn(allowed, entry[key])) throw new Error(`${label} 분류 오류: ${entry[key]}`);
 }
-const researchIds = new Set(['topic', 'project']);
+const researchIds = new Set(['topic', 'project', 'about', 'about-intro']);
 for (const item of research) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || researchIds.has(item.id)) {
     throw new Error(`연구 분야 주소 ID 오류: ${item.id}`);
@@ -119,8 +137,12 @@ const brand = (src, wordmark) => `<a class="brand" href="/" aria-label="${escape
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="container header-inner">${brand(logo.source, logo.wordmark)}
-    <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
-    <nav id="navigation" aria-label="Main navigation">${menu.map((name) => `<a href="${path(name)}"${name === active ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
+    <div class="language-switch" role="group" aria-label="Language" hidden>
+      <button type="button" data-lang="ko" lang="ko" aria-label="KOR · 한국어" aria-pressed="false">KOR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="ENG · English" aria-pressed="true">ENG</button>
+    </div>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden><span class="menu-label">Menu</span><span aria-hidden="true">☰</span></button>
+    <nav id="navigation" lang="en" aria-label="Main navigation">${menu.map((name) => `<a href="${path(name)}"${name === active ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
   </div></header>`;
 }
 
@@ -129,14 +151,14 @@ function labAddress(includeRoom = false) {
   const lines = [includeRoom && roomEn, campusEn, addressEn].filter(Boolean);
   const korean = [includeRoom && room, address].filter(Boolean);
   return `<address>
-    ${lines.length ? `<span>${lines.map(escape).join('<br>')}</span>` : ''}
+    ${lines.length ? `<span lang="en">${lines.map(escape).join('<br>')}</span>` : ''}
     <span lang="ko">${korean.map(escape).join('<br>')}</span>
   </address>`;
 }
 
 const footer = `<footer class="site-footer"><div class="container footer-main">
   <div>${brand(logo.footer, logo.footerWordmark)}<p>${escape(site.fullName)}</p></div>
-  <div>${labAddress()}${link('/contact/', 'Contact & Directions')}</div>
+  <div>${labAddress()}${link('/contact/', 'Contact & Directions', 'text-link', '연락처 및 오시는 길')}</div>
 </div><div class="container footer-bottom">© ${escape(site.name)} · Kongju National University</div></footer>`;
 
 function shell(title, desc, content, { active = title, url = path(title), image = 'hero.jpg', noindex = false } = {}) {
@@ -157,8 +179,18 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${escape(canonical)}">
 <meta property="og:image" content="${escape(site.siteUrl + asset(image))}">
 ${logo.tags}
+<script>
+  // Set the saved language before the first paint.
+  const requested = new URLSearchParams(location.search).get('lang');
+  if (requested === 'ko' || requested === 'en') document.documentElement.lang = requested;
+  else {
+    try { if (localStorage.getItem('nexus.lang') === 'ko') document.documentElement.lang = 'ko'; } catch {}
+  }
+</script>
 <link rel="stylesheet" href="${stylesheet}">
 <script type="module" src="${script}"></script>
+${title === 'Home' ? `<link rel="stylesheet" href="${featuredStyles}">
+<script type="module" src="${featuredScript}"></script>` : ''}
 </head>
 <body>
 ${header(active)}
@@ -169,17 +201,17 @@ ${footer}
 `;
 }
 
-const hero = (title, lead, actions = '') => `<section class="page-hero"><div class="container">
+const hero = (title, lead, actions = '', leadKo = '') => `<section class="page-hero"><div class="container">
   <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span>${escape(site.name)}</p>
-  <h1>${escape(title)}</h1>${lead ? `<p class="page-lead">${escape(lead)}</p>` : ''}${actions}
+  <h1>${escape(title)}</h1>${lead ? `<p class="page-lead">${bi(lead, leadKo)}</p>` : ''}${actions}
 </div></section>`;
 const heading = (title, href, label) => `<div class="section-head"><h2>${escape(title)}</h2>${href ? link(href, label) : ''}</div>`;
-const empty = (message) => `<p class="empty">${escape(message)}</p>`;
+const empty = (message, messageKo) => `<p class="empty">${bi(message, messageKo)}</p>`;
 
 function researchGrid(isHome = false) {
   return `<div class="research-grid ${isHome ? 'home-research' : ''}">${research.map((item) => {
-    const text = `<div class="research-copy"><h3>${escape(item.name)}</h3><p>${escape(english(item, 'description'))}</p></div>`;
-    const image = photo(item.image, english(item, 'alt'), 'research-image');
+    const text = `<div class="research-copy"><h3>${escape(item.name)}</h3><p>${cmsText(item, 'description')}</p></div>`;
+    const image = photo(item.image, english(item, 'alt'), 'research-image', false, item.alt);
     return isHome
       ? `<a class="research-card" href="/research/#${escape(item.id)}">${image}${text}</a>`
       : `<article class="research-card" id="${escape(item.id)}">${text}${image}</article>`;
@@ -200,7 +232,7 @@ function paperCard(paper, { showCaption = true } = {}) {
   const external = paper.url || (paper.doi && `https://doi.org/${paper.doi}`);
   return `<article class="paper" data-paper data-year="${escape(paper.year)}">
     ${paper.cover || paper.preview ? `<figure>${paperImage(paper)}${showCaption ? `<figcaption>${paper.cover ? 'Journal cover' : 'First page'}</figcaption>` : ''}</figure>` : ''}
-    <div><p class="meta">${escape(paper.journal)} · ${escape(paper.year)}</p>
+    <div><p class="meta">${escape(paper.journal)} · ${escape(paper.year)} ${journalMetrics(paper)}</p>
     <h3 data-title>${escape(paper.title)}</h3>
     <p data-authors>${escape(paper.authors.join(', '))}</p>
     ${paper.doi ? `<p class="doi">DOI ${paperLink(`https://doi.org/${paper.doi}`, paper.doi)}</p>` : ''}
@@ -269,40 +301,41 @@ function projectYears(project) {
   return Array.from({ length: end - start + 1 }, (_, i) => String(Number(start) + i));
 }
 
-const archiveYear = 2023;
 function recordSection({ id, label, entries, yearsFor, yearLabel, placeholder, render }) {
   const years = [...new Set(entries.flatMap(yearsFor).filter(Boolean).map((year) => Math.max(archiveYear, year)))].sort((a, b) => b - a);
+  const koPlaceholder = { project: '과제명, 기관, 책임자', paper: '제목, 저자, DOI', patent: '특허명, 발명자, 번호', conference: '학회명, 제목, 저자' }[id];
   const displayYear = (year) => year === archiveYear ? `${year} & earlier` : year;
   const yearControl = id === 'project'
-    ? `<select name="year" aria-label="${yearLabel}"><option value="">All years</option>
-        ${years.map((year) => `<option value="${year}">${escape(displayYear(year))}</option>`).join('')}</select>`
+    ? `<select name="year" aria-label="${yearLabel}"><option value="" data-ko="전체 연도">All years</option>
+        ${years.map((year) => `<option value="${year}"${year === archiveYear ? ` data-ko="${year}년까지"` : ''}>${escape(displayYear(year))}</option>`).join('')}</select>`
     : `<fieldset class="year-filter"><legend class="sr-only">${yearLabel}</legend><div>${yearOptions(years, displayYear)}</div></fieldset>`;
   return `<section class="container section publication-section" data-panel id="${id}">
     <h2 class="sr-only">${label}</h2>
     <form class="filters" data-publication-filter data-archive-year="${archiveYear}" hidden role="search" aria-label="Search ${label}s">
       ${yearControl}
       <div class="journal-query">
-        <label><span class="sr-only">${placeholder}</span><input type="search" name="query" placeholder="${placeholder}"></label>
-        <button type="reset" class="journal-reset">Reset</button>
+        <label><span class="sr-only">${bi(placeholder, koPlaceholder)}</span><input type="search" name="query" placeholder="${placeholder}" data-placeholder-ko="${koPlaceholder}"></label>
+        <button type="reset" class="journal-reset">${bi('Reset', '초기화')}</button>
       </div>
     </form>
     <div class="result-line">
       <p class="filter-status" data-results data-label="${label}" role="status">${entries.length} ${label}${entries.length === 1 ? '' : 's'}</p>
-      ${id === 'paper' ? '<p>JCR rankings and impact factors are shown as of publication.</p>' : ''}
+      ${id === 'paper' ? `<p>${bi('JCR rankings and impact factors are shown as of publication.', 'JCR 순위와 IF는 논문 게재 당시 기준입니다.')}</p>` : ''}
     </div>
     ${entries.map(render).join('')}
-    <p class="empty" data-no-results ${entries.length ? 'hidden' : ''}>${entries.length ? 'No results match your search.' : 'No entries yet.'}</p>
+    <p class="empty" data-no-results ${entries.length ? 'hidden' : ''}>${entries.length ? bi('No results match your search.', '검색 결과가 없습니다.') : bi('No entries yet.', '등록된 항목이 없습니다.')}</p>
   </section>`;
 }
 
+// Each field here is escaped markup so that the language switch doesn't rebuild the list.
 function record({ title, years, meta, tag, authors, details, keywords }) {
   const fields = details.filter(([, value]) => value);
   return `<article class="journal-row" data-record data-year="${escape(years.join(' '))}" data-keywords="${escape(keywords.filter(Boolean).join(' '))}">
     <div class="journal-info">
-      ${meta || tag ? `<p class="journal-meta">${meta ? `<span>${escape(meta)}</span>` : ''}${tag ? `<span class="journal-year">${escape(tag)}</span>` : ''}</p>` : ''}
-      <h3 data-title>${escape(title)}</h3>
-      ${authors?.length ? `<p class="journal-authors" data-authors>${authorList(authors)}</p>` : ''}
-      ${fields.length ? `<dl class="record-details">${fields.map(([key, value]) => `<div><dt>${key}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>` : ''}
+      ${meta || tag ? `<p class="journal-meta">${meta ? `<span>${meta}</span>` : ''}${tag ? `<span class="journal-year">${tag}</span>` : ''}</p>` : ''}
+      <h3 data-title>${title}</h3>
+      ${authors ? `<p class="journal-authors" data-authors>${authors}</p>` : ''}
+      ${fields.length ? `<dl class="record-details">${fields.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
     </div>
   </article>`;
 }
@@ -311,26 +344,32 @@ const patentCountries = { 대한민국: 'Republic of Korea', 일본: 'Japan', �
 const patentStatus = { 출원: 'Filed', 등록: 'Granted' };
 
 function patentRow(patent) {
-  const event = (number, date) => [number, date].filter(Boolean).join(' · ');
+  const event = (number, date) => escape([number, date].filter(Boolean).join(' · '));
+  const domestic = patent.country === '대한민국';
+  const inventors = authorList(english(patent, 'inventors'));
   return record({
-    title: english(patent, 'title'), years: patentDates(patent),
-    meta: patentCountries[patent.country] || patent.country, tag: patentStatus[patent.status] || patent.status,
-    authors: english(patent, 'inventors'),
+    title: domestic ? cmsText(patent, 'title') : escape(english(patent, 'title')), years: patentDates(patent),
+    meta: bi(patentCountries[patent.country], patent.country), tag: bi(patentStatus[patent.status], patent.status),
+    authors: domestic ? versions(inventors, authorList(patent.inventors)) : inventors,
     keywords: [patent.title, ...patent.inventors, patent.country, patent.status],
     details: [
-      ['Application', event(patent.applicationNumber, patent.applicationDate)],
-      ['Grant', event(patent.registrationNumber, patent.registrationDate)]
+      [bi('Application', '출원'), event(patent.applicationNumber, patent.applicationDate)],
+      [bi('Grant', '등록'), event(patent.registrationNumber, patent.registrationDate)]
     ]
   });
 }
 
 function conferenceRow(item) {
-  const conference = english(item, 'conference');
+  const conference = cmsText(item, 'conference');
   return record({
-    title: item.title || conference, years: [yearOf(item.date)],
-    meta: item.title ? conference : '', tag: item.type, authors: item.authors,
-    keywords: [item.conference, item.organizer],
-    details: [['Date', item.date], ['Location', item.location], ['Organizer', english(item, 'organizer')]]
+    title: cmsText(item, 'title') || conference, years: [yearOf(item.date)],
+    meta: item.title ? conference : '', tag: bi(item.type, { Poster: '포스터', Oral: '구두 발표' }[item.type]),
+    authors: authorList(item.authors), keywords: [item.conference, item.organizer],
+    details: [
+      [bi('Date', '일자'), escape(item.date)],
+      [bi('Location', '개최지'), bi(item.location, item.locationKo)],
+      [bi('Organizer', '주최'), cmsText(item, 'organizer')]
+    ]
   });
 }
 
@@ -339,57 +378,71 @@ const projectMonth = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'n
 function projectPeriod({ startDate, endDate }) {
   const dates = [startDate, endDate].filter(Boolean);
   if (!dates.length) return '';
-  const month = (iso) => `<time datetime="${escape(iso)}" title="${escape(iso)}">${projectMonth.format(new Date(iso))}</time>`;
-  if (!startDate) return 'Through ' + month(endDate);
-  if (!endDate) return 'From ' + month(startDate);
+  const month = (iso) => `<time datetime="${escape(iso)}" title="${escape(iso)}">${bi(projectMonth.format(new Date(iso)), iso.slice(0, 7).replace('-', '.'))}</time>`;
+  if (!startDate) return `<span data-locale="en">Through </span>${month(endDate)}<span data-locale="ko">까지</span>`;
+  if (!endDate) return `<span data-locale="en">From </span>${month(startDate)}<span data-locale="ko">부터</span>`;
   if (startDate.slice(0, 7) === endDate.slice(0, 7)) return month(startDate);
   return dates.map(month).join(' – ');
+}
+
+function projectSource(value) {
+  if (!value) return '';
+  const [agency, program] = value.split(/,\s*(.*)/);
+  const [shortName, fullName] = (program || '').split(/\(([A-Za-z]+ [^()]+)\)$/);
+  return `<div class="project-source">
+    ${agency ? `<span>${escape(agency)}</span>` : ''}
+    ${shortName ? `<span class="project-program"${fullName ? ` title="${escape(fullName)}"` : ''}>${escape(shortName)}</span>` : ''}
+  </div>`;
 }
 
 function projectRow(item) {
   const lead = isLeadProject(item);
   const period = projectPeriod(item);
-  const [agency, program] = (english(item, 'agency') || '').split(/,\s*(.*)/);
-  const [shortName, fullName] = (program || '').split(/\(([A-Za-z]+ [^()]+)\)$/);
-  const title = item.titleEn?.trim() || item.displayTitle?.trim() || item.title;
-  const pi = english(item, 'pi');
+  const title = item.displayTitle?.trim() || item.title;
+  const pi = cmsText(item, 'pi');
   return `<article class="journal-row project-row" data-record data-year="${escape(projectYears(item).join(' '))}"
       data-keywords="${escape([item.title, item.displayTitle, item.agency, item.agencyEn, item.pi].filter(Boolean).join(' '))}">
     <div class="journal-info">
-      <div class="project-source">
-        ${agency ? `<span>${escape(agency)}</span>` : ''}
-        ${shortName ? `<span class="project-program"${fullName ? ` title="${escape(fullName)}"` : ''}>${escape(shortName)}</span>` : ''}
-      </div>
-      <h3 data-title>${escape(title)}</h3>
+      ${versions(projectSource(english(item, 'agency')), projectSource(item.agency), 'div')}
+      <h3 data-title>${bi(item.titleEn?.trim(), title)}</h3>
       <dl class="record-details">
-        ${pi ? `<div><dt>Principal Investigator</dt><dd${lead ? ' class="lead-investigator"' : ''}>${escape(pi)}</dd></div>` : ''}
-        ${period ? `<div><dt>Research Period</dt><dd>${period}</dd></div>` : ''}
+        ${pi ? `<div><dt>${bi('Principal Investigator', '과제책임자')}</dt><dd${lead ? ' class="lead-investigator"' : ''}>${pi}</dd></div>` : ''}
+        ${period ? `<div><dt>${bi('Research Period', '연구기간')}</dt><dd>${period}</dd></div>` : ''}
       </dl>
     </div>
   </article>`;
 }
 
+const storyLink = (post) => post.hotNewsId
+  ? `href="${articleUrl(post.hotNewsId)}" target="_blank" rel="noopener noreferrer"`
+  : `href="${postPath(post)}"`;
+const storyDate = (post) => dateLabel(post.date) + (post.hotNewsId
+  ? ` · ${bi('KNU HOT NEWS', '국립공주대학교 HOT 뉴스')}` : '');
+const storyAction = (post) => post.hotNewsId
+  ? `${bi('Read original', '학교 원문 보기')} <span aria-hidden="true">↗</span>`
+  : 'Read more <span aria-hidden="true">→</span>';
+
 function newsRow(post) {
   const cover = post.cover?.image;
   return `<article class="news-row" data-news-year="${escape(post.date?.slice(0, 4))}">
-    <a class="news-story${cover ? ' with-photo' : ''}" href="${postPath(post)}">
+    <a class="news-story${cover ? ' with-photo' : ''}" ${storyLink(post)}>
       ${cover ? photo(cover, post.cover.alt, 'news-thumb') : ''}
-      <div><div class="news-date">${dateLabel(post.date)}</div><h3 lang="${contentLang(post.title)}">${escape(post.title)}</h3>
+      <div><div class="news-date">${storyDate(post)}</div><h3 lang="${contentLang(post.title)}">${escape(post.title)}</h3>
       ${post.summary ? `<p lang="${contentLang(post.summary)}">${escape(post.summary)}</p>` : ''}
-      <span class="news-more">Read more <span aria-hidden="true">→</span></span></div>
+      <span class="news-more">${storyAction(post)}</span></div>
     </a></article>`;
 }
 
 function latestUpdate(category) {
-  const post = sortedPosts.find((item) => item.category === category);
+  const post = newsListings.find((item) => item.category === category);
   const { title, url, emptyLabel } = board[category];
   const arrow = '<span aria-hidden="true">→</span>';
-  const body = post ? `<a class="update-story" href="${postPath(post)}">
+  const body = post ? `<a class="update-story" ${storyLink(post)}>
     ${post.cover?.image ? photo(post.cover.image, post.cover.alt, 'update-image') : ''}
-    <span class="update-date">${dateLabel(post.date)}</span>
+    <span class="update-date">${storyDate(post)}</span>
     <h4 lang="${contentLang(post.title)}">${escape(post.title)}</h4>
     ${post.summary ? `<p lang="${contentLang(post.summary)}">${escape(post.summary)}</p>` : ''}
-    <span class="update-more">Read more ${arrow}</span></a>` :
+    <span class="update-more">${storyAction(post)}</span></a>` :
     `<p class="update-empty"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>${emptyLabel}</p>`;
   return `<section><header><h3>${title}</h3><a href="${url}" aria-label="View all ${title}">View all ${arrow}</a></header>${body}</section>`;
 }
@@ -400,7 +453,7 @@ function slideLink(slide) {
   if (!label || !slide.buttonUrl) return '';
   const href = /^\/(?![\/\\])/.test(slide.buttonUrl) && !slide.buttonUrl.includes('\\')
     ? slide.buttonUrl : validExternal(slide.buttonUrl);
-  return link(href, label, 'button primary');
+  return link(href, label, 'button primary', slide.buttonLabel);
 }
 function slideMarkup(slide, index) {
   const headingTag = index === 0 ? 'h1' : 'h2';
@@ -409,10 +462,10 @@ function slideMarkup(slide, index) {
   const slideTitle = english(slide, 'title');
   const body = english(slide, 'body');
   const title = slide.kind === 'custom' ? slideTitle : slide.label;
-  const subtitle = slide.kind === 'intro' ? english(site.about, 'title') : slideTitle;
+  const subtitle = slide.kind === 'intro' ? cmsText(site.about, 'title') : cmsText(slide, 'title');
   const heading = `<header class="slide-heading">${eyebrow}
     <${headingTag}>${escape(title)}</${headingTag}>
-    ${slide.kind !== 'custom' ? `<p class="slide-subtitle">${escape(subtitle)}</p>` : ''}
+    ${slide.kind !== 'custom' ? `<p class="slide-subtitle">${subtitle}</p>` : ''}
   </header>`;
   if (index === 0 && slide.kind === 'intro') {
     const tagline = `${escape(slideTitle)}${slide.subtitle || slide.accent ? '<br>' : ''}${escape(slide.subtitle)}${slide.accent ? `<em>${escape(slide.accent)}</em>` : ''}`;
@@ -420,10 +473,10 @@ function slideMarkup(slide, index) {
       <div class="intro-copy">
         ${heading}
         ${tagline ? `<p class="slide-tagline">${tagline}</p>` : ''}
-        ${body ? `<p class="hero-description">${lineBreaks(body)}</p>` : ''}
+        ${body ? `<p class="hero-description">${versions(lineBreaks(body), lineBreaks(slide.body))}</p>` : ''}
         ${slideLink(slide)}
       </div>
-      ${slide.image ? photo(slide.image, english(slide, 'alt'), 'intro-image', true) : ''}
+      ${slide.image ? photo(slide.image, english(slide, 'alt'), 'intro-image', true, slide.alt) : ''}
     </div>`;
   }
 
@@ -435,13 +488,13 @@ function slideMarkup(slide, index) {
       const tagline = `${lead}${escape(slide.subtitle)}${slide.accent ? `<em>${escape(slide.accent)}</em>` : ''}`;
       content = `<div class="slide-content${slide.image ? ' slide-split' : ''}"><div class="slide-copy">
         ${tagline ? `<p class="slide-tagline">${tagline}</p>` : ''}
-        ${body ? `<p class="hero-description">${lineBreaks(body)}</p>` : ''}
+        ${body ? `<p class="hero-description">${versions(lineBreaks(body), lineBreaks(slide.body))}</p>` : ''}
         ${slideLink(slide)}
-      </div>${slide.image ? photo(slide.image, english(slide, 'alt'), 'hero-art', index === 0) : ''}</div>`;
+      </div>${slide.image ? photo(slide.image, english(slide, 'alt'), 'hero-art', index === 0, slide.alt) : ''}</div>`;
       break;
     }
     case 'funding':
-      content = `<div class="slide-content"><div class="funding-grid${funding.length > 3 ? ' slide-item-overflow' : ''}">${funding.map((item) => `<div><strong>${escape(english(item, 'label'))}</strong></div>`).join('')}</div></div>`;
+      content = `<div class="slide-content"><div class="funding-grid${funding.length > 3 ? ' slide-item-overflow' : ''}">${funding.map((item) => `<div><strong>${cmsText(item, 'label')}</strong></div>`).join('')}</div></div>`;
       break;
     case 'partners':
       content = `<div class="slide-content"><div class="partner-grid${partners.length > 4 ? ' slide-item-overflow' : ''}">${partners.map((partner) => `<div>${partner.logo ? photo(partner.logo, partner.name, 'partner-logo') : escape(partner.name)}</div>`).join('')}</div></div>`;
@@ -486,39 +539,33 @@ const home = `${homeHero}
 <section class="container section">
   <p class="eyebrow"><span class="accent-line"></span> OUR RESEARCH</p>
   ${heading('Research Areas', '/research/', 'View all topics')}
-  <p class="section-lead">We study electrochemical energy conversion from materials and interfaces to complete systems.</p>
+  <p class="section-lead">${bi('We study electrochemical energy conversion from materials and interfaces to complete systems.', '소재와 계면에서 시스템까지, 전기화학 에너지 변환을 연구합니다.')}</p>
   ${researchGrid(true)}
 </section>
-<section class="muted-section home-featured"><div class="container section">
+<section class="muted-section home-featured" id="featured-publications"><div class="container section">
   ${heading('Featured Publications', '/publications/', 'View all papers')}
-  ${featured.length ? featured.slice(0, 2).map((paper) => paperCard(paper, { showCaption: false })).join('') : empty('No featured papers yet.')}
+  ${featuredPublications(papers, { paperCard, bi })}
 </div></section>
 <section class="container section latest-updates" aria-labelledby="updates-title">
   <p class="eyebrow">INSIDE NEXUS LAB.</p><h2 id="updates-title">Latest Updates</h2>
   <div class="home-updates">${latestUpdate('notice')}${latestUpdate('gallery')}</div>
 </section>`;
 
-const about = `${hero('About', 'Our lab and research goals')}
-<div class="container section">
-  <section class="about-grid" aria-labelledby="about-intro">
-    <div><h2 id="about-intro">${escape(english(site.about, 'title'))}</h2>
+const about = `<section class="container about-grid" id="about" aria-labelledby="about-intro">
+  <div><h2 id="about-intro">${cmsText(site.about, 'title')}</h2>
     <p class="about-name" lang="en">${escape(site.fullName)}</p>
-    <p>${lineBreaks(english(site.about, 'body'))}</p>
-    <p class="button-group">${link('/research/', 'Research', 'button primary')}${link('/members/', 'Members', 'button outline')}</p></div>
-    ${photo(site.about.image, english(site.about, 'alt'), 'about-image')}
-  </section>
-  ${research.length ? `<section class="subsection about-goals">${heading('Research Goals')}
-    <p class="section-lead">We investigate how materials and interfaces affect the performance of energy devices and systems.</p>
-    <ul class="goal-grid">${research.map((item) => `<li>${link(`/research/#${item.id}`, item.name)}<p>${escape(english(item, 'description'))}</p></li>`).join('')}</ul>
-  </section>` : ''}
-</div>`;
+    <p>${versions(lineBreaks(english(site.about, 'body')), lineBreaks(site.about.body))}</p>
+  </div>
+  ${site.about.image ? photo(site.about.image, english(site.about, 'alt'), 'about-image', true, site.about.alt) : ''}
+</section>`;
 
 const researchPages = [{
   id: 'topic', name: 'Topic', url: '/research/', description: 'Research on hydrogen energy, materials, electrodes and energy systems.',
   content: `<div id="topic">
+  ${about}
   <section class="container section research-section">${heading('Research Areas')}${researchGrid()}</section>
   <div class="muted-section"><section class="container section">${heading('Scientific Focus')}
-    <div class="focus-grid">${focus.map((item) => `<article><h3>${escape(item.title)}</h3><p>${escape(english(item, 'detail'))}</p></article>`).join('')}</div>
+    <div class="focus-grid">${focus.map((item) => `<article><h3>${escape(item.title)}</h3><p>${cmsText(item, 'detail')}</p></article>`).join('')}</div>
   </section></div>
 </div>`
 }, {
@@ -537,7 +584,7 @@ function profileDetails(person) {
   const items = [
     ['E-mail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? link(`mailto:${email}`, email) : ''],
     ['Tel', /^\+?[0-9]+$/.test(dial) ? link(`tel:${dial}`, phone) : escape(phone)],
-    ['Office', escape(profileText(english(person, 'office')))]
+    ['Office', cmsText(person, 'office')]
   ].filter(([, value]) => value);
   return items.length
     ? `<dl class="profile-contacts">${items.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
@@ -545,39 +592,41 @@ function profileDetails(person) {
 }
 
 function profileSections(person) {
-  const research = profileText(english(person, 'research'));
+  const research = versions(lineBreaks(profileText(english(person, 'research'))), lineBreaks(profileText(person.research)));
   const career = profileText(person.career);
   const lists = [
-    ['Education', english(person, 'education')],
-    ['Professional Experience', english(person, 'experience')],
-    ['Selected Research Achievements', person.researchHighlights]
+    ['Education', 'education'],
+    ['Professional Experience', 'experience'],
+    ['Selected Research Achievements', 'researchHighlights']
   ];
+  const list = (entries) => {
+    const items = (entries ?? []).map(profileText).filter(Boolean);
+    return items.length ? `<ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : '';
+  };
   const sections = [
-    research ? ['Research Interests', `<p>${lineBreaks(research)}</p>`] : null,
-    ...lists.map(([label, entries]) => {
-      const items = (entries ?? []).map(profileText).filter(Boolean);
-      return items.length ? [label, `<ul>${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`] : null;
-    }),
-    career ? ['After Graduation', `<p>${lineBreaks(career)}</p>`] : null
-  ].filter(Boolean);
-  return sections.map(([label, body]) => `<section class="profile-section"><h4>${label}</h4>${body}</section>`).join('');
+    ['Research Interests', research && `<p>${research}</p>`],
+    ...lists.map(([label, key]) => [label, versions(list(english(person, key)), list(person[key]), 'div')]),
+    ['After Graduation', career && `<p>${lineBreaks(career)}</p>`]
+  ];
+  return sections.filter(([, body]) => body).map(([label, body]) => `<section class="profile-section"><h4>${label}</h4>${body}</section>`).join('');
 }
 
-function profileAffiliation(person) {
-  return [english(person, 'affiliation'), person.department, person.position, person.period]
-    .map(profileText).filter(Boolean).map((value) => `<p>${escape(value)}</p>`).join('');
+function profileAffiliation(person, inline = false) {
+  const fields = [cmsText(person, 'affiliation'), ...[person.department, person.position, person.period]
+    .map((value) => escape(profileText(value)))].filter(Boolean);
+  return inline ? fields.join(', ') : fields.map((value) => `<p>${value}</p>`).join('');
 }
 
 const memberCard = (person) => {
   const isStudent = person.category === 'graduate' || person.category === 'undergraduate';
   const meta = isStudent
-    ? [english(person, 'affiliation'), person.department, person.position, person.period].map(profileText).filter(Boolean).join(', ')
+    ? profileAffiliation(person, true)
     : '';
   return `<article class="member-card">
   ${photo(person.image, `Portrait of ${person.name}`, 'portrait')}
   <div class="member-info">
     <h3>${escape(person.name)}</h3>
-${isStudent ? (meta ? `<p class="student-meta">${escape(meta)}</p>` : '') : profileAffiliation(person)}
+${isStudent ? (meta ? `<p class="student-meta">${meta}</p>` : '') : profileAffiliation(person)}
 ${profileDetails(person)}
 ${profileSections(person)}
   </div>
@@ -596,13 +645,17 @@ ${profileSections(person)}
   </div>
 </article>`;
 };
-const membersPage = `${hero('Members', 'People at NEXUS LAB.')}
-<div class="container section members-content">
-  ${Object.entries(groups).map(([id, name]) => {
-    const people = members.filter((person) => person.category === id);
-    return `<section class="subsection member-group" id="${id}"><div class="section-head"><h2>${escape(name)}</h2></div>${people.length ? `<div class="members-grid">${people.map(id === 'professor' ? professorProfile : memberCard).join('')}</div>` : empty('No members listed yet.')}</section>`;
-  }).join('')}
-</div>`;
+
+const memberPages = Object.entries(groups).map(([id, name]) => {
+  const url = id === 'professor' ? '/members/' : `/members/${id}/`;
+  const people = members.filter((person) => person.category === id);
+  const render = id === 'professor' ? professorProfile : memberCard;
+  const content = `<section class="container section member-group" id="${id}" aria-labelledby="member-heading">
+    <h2 class="sr-only" id="member-heading">${escape(name)}</h2>
+    ${people.length ? `<div class="members-grid">${people.map(render).join('')}</div>` : empty('No members listed yet.', '등록된 구성원이 없습니다.')}
+  </section>`;
+  return { id, name, url, description: `${name} at ${site.name}`, content };
+});
 
 const publicationPages = [{
   name: 'Paper', url: '/publications/', description: 'Journal articles with JCR rankings and impact factors at publication.',
@@ -620,7 +673,7 @@ const publicationPages = [{
 }];
 
 const newsPages = Object.entries(board).map(([id, { name, url, title, description, emptyLabel }]) => {
-  const entries = sortedPosts.filter((post) => post.category === id);
+  const entries = newsListings.filter((post) => post.category === id);
   const years = [...new Set(['2027', ...entries.map((post) => yearOf(post.date)).filter(Boolean)])].sort().reverse();
   const content = `<section class="container section lab-news" id="${id}" aria-labelledby="news-heading">
     <h2 class="sr-only" id="news-heading">${escape(title)}</h2>
@@ -635,12 +688,15 @@ const newsPages = Object.entries(board).map(([id, { name, url, title, descriptio
 
 const pageGroups = [
   { title: 'Research', navClass: 'research-nav', label: 'Research topics and projects', pages: researchPages },
+  { title: 'Members', navClass: 'members-nav', label: 'Member groups', pages: memberPages },
   { title: 'Publications', navClass: 'publication-nav', label: 'Publications and presentations', pages: publicationPages },
+  { title: 'Lecture', navClass: 'lecture-nav', label: 'Courses and announcements',
+    pages: lecturePages(courses, lecturePosts, { escape, bi, validExternal }) },
   { title: 'News', navClass: 'news-nav', label: 'Lab news', pages: newsPages }
 ];
 
 function sectionPage({ title, navClass, label, pages }, current) {
-  const nav = `<nav class="${navClass}" aria-label="${label}">
+  const nav = `<nav class="${navClass}" lang="en" aria-label="${label}">
     ${pages.map(({ id, name, url }) =>
       `<a href="${url}" data-section="${id}"${id === current.id ? ' aria-current="page"' : ''}>${name}</a>`
     ).join('\n    ')}
@@ -648,16 +704,16 @@ function sectionPage({ title, navClass, label, pages }, current) {
   return hero(title, '', nav) + (current.content ?? recordSection(current));
 }
 
-const facilitiesPage = `${hero('Facilities', 'Research equipment and laboratories')}
+const facilitiesPage = `${hero('Facilities', 'Research equipment and laboratories', '', '연구 장비 및 실험 시설')}
 <section class="container section facilities-section">${heading('Research Equipment')}
   ${facilities.length ? `<div class="post-grid equipment-grid">${facilities.map((item) => `<article class="post-card equipment-card">
     ${photo(item.image, item.alt || item.name, 'post-image')}
-    <div class="post-copy"><h3>${escape(item.name)}</h3><p>${escape(english(item, 'description'))}</p></div>
-  </article>`).join('')}</div>` : `${empty('No equipment listed yet.')}`}
+    <div class="post-copy"><h3>${escape(item.name)}</h3><p>${cmsText(item, 'description')}</p></div>
+  </article>`).join('')}</div>` : `${empty('No equipment listed yet.', '등록된 장비가 없습니다.')}`}
 </section>`;
 
 const mapQuery = encodeURIComponent(site.contact.mapQuery);
-const contact = `${hero('Contact', 'Visit NEXUS LAB.')}
+const contact = `${hero('Contact', 'Visit NEXUS LAB.', '', '연구실 위치 및 연락처')}
 <div class="container section contact-grid"><section class="contact-details">
   <h2>Lab Location</h2>${labAddress(true)}
   <h3>Contact Information</h3><p>${escape(site.contact.name)}</p>
@@ -668,8 +724,6 @@ const contact = `${hero('Contact', 'Visit NEXUS LAB.')}
 
 const pages = {
   Home: [description, home],
-  About: ['About NEXUS LAB. and our research goals.', about],
-  Members: ['Meet our professor, student researchers and alumni.', membersPage],
   Facilities: ['Research equipment and facilities at NEXUS LAB.', facilitiesPage],
   Contact: ['Lab address, contact information and Cheonan Campus map.', contact]
 };
@@ -682,6 +736,14 @@ async function save(relative, content) {
 const documents = Object.entries(pages).map(([page, [desc, content]]) =>
   [`.${path(page)}index.html`, shell(page, desc, content)]
 );
+// Preserve bookmarks to the former About page, including language preferences.
+documents.push(['about/index.html', `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Research | ${escape(site.name)}</title>
+<link rel="canonical" href="${escape(site.siteUrl)}/research/">
+<script>location.replace('/research/' + location.search + '#about')</script>
+<noscript><meta http-equiv="refresh" content="0; url=/research/#about"></noscript>
+</head><body><a href="/research/#about">About ${escape(site.name)}</a></body></html>`]);
 for (const group of pageGroups) {
   for (const page of group.pages) {
     documents.push([`.${page.url}index.html`, shell(`${page.name} | ${group.title}`, page.description, sectionPage(group, page), {
@@ -721,6 +783,7 @@ const missing = missingImages.filter(Boolean);
 if (missing.length) throw new Error(`홈페이지에서 참조 중인 이미지가 없습니다: ${missing.join(', ')}`);
 
 for (const [relative, content] of documents) await save(relative, content);
+await save('news/hot-news.json', JSON.stringify(universityNews) + '\n');
 
 const postsDir = new URL('posts/', root);
 for (const entry of await readdir(postsDir, { withFileTypes: true }).catch((error) => {

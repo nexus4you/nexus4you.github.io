@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nexus-site/posts"
           cp index.html 404.html robots.txt sitemap.xml "$RUNNER_TEMP/nexus-site/"
-          cp -R assets about contact facilities members news publications research "$RUNNER_TEMP/nexus-site/"
+          cp -R assets about contact facilities lecture members news publications research "$RUNNER_TEMP/nexus-site/"
           if [ -d posts ]; then
             cp -R posts/. "$RUNNER_TEMP/nexus-site/posts/"
           fi

@@ -1,0 +1,36 @@
+/* Share one grid cell so the tallest paper sets the height, even between slides. */
+.home-featured [data-ready] #featured-papers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+}
+.home-featured [data-ready] .paper { grid-area: 1 / 1; margin: 0; }
+.home-featured .paper[inert] { visibility: hidden; }
+.home-featured .paper > div { min-width: 0; overflow-wrap: anywhere; }
+
+.home-featured .featured-controls,
+.home-featured .featured-pages { display: flex; justify-content: center; align-items: center; }
+.home-featured .featured-controls { margin-top: 18px; gap: 6px; }
+.home-featured .featured-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.home-featured .featured-controls svg { display: block; }
+.home-featured .featured-controls button:hover { color: var(--ink-green); border-color: currentColor; }
+.home-featured .featured-pages button { width: 32px; background: none; border: 0; }
+.home-featured .featured-pages button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #8b99aa;
+  border-radius: 8px;
+}
+.home-featured .featured-pages button:hover::before { background: var(--ink-green); }
+.home-featured .featured-pages [aria-current="true"]::before { width: 24px; background: var(--emerald); }
