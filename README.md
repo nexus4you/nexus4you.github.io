@@ -32,7 +32,7 @@ node scripts/serve.mjs
 ## 승인 후 Pages CMS 연결
 
 1. 검토 및 배포 승인이 끝나면 이 변경 세트를 저장소의 `main`에 반영합니다. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 변경합니다. 소스를 변경한 후 **Actions → 연구실 홈페이지 빌드 및 배포 → Run workflow**에서 `main`의 최초 빌드를 실행할 수 있습니다.
-2. [Pages CMS](https://app.pagescms.org/)에서 GitHub로 로그인합니다. 조직의 관리 권한으로 Pages CMS GitHub App을 설치하고 허용 저장소를 `Lab-NeXuS-sh/lab-nexus-sh.github.io`로 지정합니다. 편집 계정은 이 저장소에 쓰기 권한이 필요합니다.
+2. [Pages CMS](https://app.pagescms.org/)에서 GitHub로 로그인합니다. 조직의 관리 권한으로 Pages CMS GitHub App을 설치하고 허용 저장소를 `nexus4you/nexus4you.github.io`로 지정합니다. 편집 계정은 이 저장소에 쓰기 권한이 필요합니다.
 3. Pages CMS에서 저장소와 `main` 브랜치를 선택합니다. 저장소 루트의 `.pages.yml`을 읽으면 한국어 편집 메뉴와 이미지 라이브러리가 표시됩니다.
 4. 기존 논문 또는 갤러리를 열어 값과 이미지가 보이는지 확인합니다. 공개 변경이 가능한 시점에 저장하면 Pages CMS가 커밋을 만들고, `main`의 새 커밋을 받은 GitHub Actions가 공개 사이트를 다시 빌드합니다. 직접 커밋이 제한된 저장소라면 편집 브랜치에서 저장한 뒤 PR을 병합하면 반영됩니다.
 
