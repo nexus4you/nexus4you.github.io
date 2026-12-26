@@ -2,9 +2,14 @@
   "items": [
     {
       "title": "니켈을 포함한 3원계 비귀금속 합금으로 이루어진 수소산화반응촉매",
+      "titleEn": "Hydrogen Oxidation Catalyst Made of a Nickel-Containing Ternary Alloy of Non-Noble Metals",
       "inventors": [
         "김용태",
         "유상훈"
+      ],
+      "inventorsEn": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You"
       ],
       "country": "대한민국",
       "status": "등록",
@@ -15,10 +20,16 @@
     },
     {
       "title": "텅스텐 옥사이드가 코팅된 전극막접합체를 포함하는 고분자전해질막연료전지 및 제조방법",
+      "titleEn": "Polymer Electrolyte Membrane Fuel Cell with a Tungsten Oxide-Coated Membrane Electrode Assembly and Method for Its Manufacture",
       "inventors": [
         "김용태",
         "유상훈",
         "강혜수"
+      ],
+      "inventorsEn": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You",
+        "Hyesu Kang"
       ],
       "country": "대한민국",
       "status": "등록",
@@ -29,10 +40,16 @@
     },
     {
       "title": "연료전지용 SMSI 및 수소 스필오버-기반 촉매, 이를 포함하는 연료전지용 전극 및 이를 포함하는 막전극접합체",
+      "titleEn": "Fuel Cell Catalyst Based on Strong Metal–Support Interaction (SMSI) and Hydrogen Spillover, Fuel Cell Electrode Containing the Catalyst, and Membrane Electrode Assembly Containing the Electrode",
       "inventors": [
         "김용태",
         "유상훈",
         "정상문"
+      ],
+      "inventorsEn": [
+        "Yong-Tae Kim",
+        "Sang-Hoon You",
+        "Sang-Mun Jung"
       ],
       "country": "대한민국",
       "status": "등록",
@@ -43,6 +60,7 @@
     },
     {
       "title": "酸化タングステンコーティング部品を含む高分子電解質膜燃料電池及びその製造方法",
+      "titleEn": "Polymer Electrolyte Membrane Fuel Cell with a Tungsten Oxide-Coated Component and Method for Its Manufacture",
       "inventors": [
         "Yong-Tae Kim",
         "Sang-Hoon You",
@@ -57,6 +75,7 @@
     },
     {
       "title": "燃料電池及び水電解装置",
+      "titleEn": "Fuel Cell and Water Electrolysis Apparatus",
       "inventors": [
         "Sang-Hoon You",
         "Yong-Tae Kim"
@@ -70,9 +89,14 @@
     },
     {
       "title": "쇼트키 접합 형태의 선택적 산화환원반응용 전기화학촉매",
+      "titleEn": "Schottky Junction Electrocatalyst for Selective Redox Reactions",
       "inventors": [
         "유상훈",
         "김용태"
+      ],
+      "inventorsEn": [
+        "Sang-Hoon You",
+        "Yong-Tae Kim"
       ],
       "country": "대한민국",
       "status": "등록",
@@ -129,9 +153,14 @@
     },
     {
       "title": "연료전지 단일 셀에서 외부도선 상의 쇼트키 다이오드를 통한 역전류 차단 시스템",
+      "titleEn": "System for Blocking Reverse Current in a Single Fuel Cell Using a Schottky Diode on the External Lead",
       "inventors": [
         "유상훈",
         "김용태"
+      ],
+      "inventorsEn": [
+        "Sang-Hoon You",
+        "Yong-Tae Kim"
       ],
       "country": "대한민국",
       "status": "출원",

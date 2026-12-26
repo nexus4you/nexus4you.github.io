@@ -9,7 +9,10 @@
       "role": "연구책임자",
       "startDate": "2024-09-01",
       "endDate": "2025-08-31",
-      "displayTitle": "과도 조건에서 자동차 연료전지의 내구성 향상을 위한 Ir–Fe 합금 다기능 촉매"
+      "displayTitle": "과도 조건에서 자동차 연료전지의 내구성 향상을 위한 Ir–Fe 합금 다기능 촉매",
+      "titleEn": "Multifunctional Ir–Fe Alloy Catalysts for Improved Automotive Fuel Cell Durability under Transient Conditions",
+      "agencyEn": "National Research Foundation of Korea, Domestic Postdoctoral Fellowship",
+      "piEn": "Sang-Hoon You"
     },
     {
       "title": "[PIURI] 금속 촉매-반도체 지지체 간의 Schottky Barrier 제어를 통한 전기화학적 산화/환원 반응 선택성 조절",
@@ -19,7 +22,10 @@
       "role": "연구책임자",
       "startDate": "2024-09-01",
       "endDate": "2026-08-31",
-      "displayTitle": "금속 촉매와 반도체 지지체 간의 쇼트키 장벽 제어를 통한 전기화학적 산화·환원 반응 선택성 조절"
+      "displayTitle": "금속 촉매와 반도체 지지체 간의 쇼트키 장벽 제어를 통한 전기화학적 산화·환원 반응 선택성 조절",
+      "titleEn": "Controlling Electrochemical Redox Selectivity by Tuning the Schottky Barrier between Metal Catalysts and Semiconductor Supports",
+      "agencyEn": "Pohang University of Science and Technology (POSTECH), PIURI Fellowship (POSTECH Initiative for fostering Unicorn of Research & Innovation)",
+      "piEn": "Sang-Hoon You"
     },
     {
       "title": "[세종펠로우십] PN 접합 정류작용을 통한 전기화학 시스템의 역방향 바이어스 제어",
@@ -29,7 +35,10 @@
       "role": "연구책임자",
       "startDate": "2025-03-01",
       "endDate": "2030-02-28",
-      "displayTitle": "PN 접합 정류 작용을 통한 전기화학 시스템의 역방향 바이어스 제어"
+      "displayTitle": "PN 접합 정류 작용을 통한 전기화학 시스템의 역방향 바이어스 제어",
+      "titleEn": "Reverse Bias Control in Electrochemical Systems through p–n Junction Rectification",
+      "agencyEn": "National Research Foundation of Korea, Sejong Science Fellowship",
+      "piEn": "Sang-Hoon You"
     },
     {
       "title": "[BK21] 5차국고_4단계 BK21_미래소재인력 교육연구단 신진연구인력지원",
@@ -39,7 +48,10 @@
       "role": "연구책임자",
       "startDate": "2024-09-01",
       "endDate": "2025-02-28",
-      "displayTitle": "4단계 BK21 미래소재인력 교육연구단 신진연구인력 지원"
+      "displayTitle": "4단계 BK21 미래소재인력 교육연구단 신진연구인력 지원",
+      "titleEn": "Early-Career Researcher Support for the BK21 Phase Four Education and Research Group for Future Materials",
+      "agencyEn": "Ministry of Education, BK21 Early-Career Researcher Support",
+      "piEn": "Sang-Hoon You"
     },
     {
       "title": "글로벌생산제조기술연구소",
@@ -49,7 +61,10 @@
       "role": "핵심과제 책임연구자",
       "startDate": "2026-09-01",
       "endDate": "2035-08-31",
-      "plannedPeriod": true
+      "plannedPeriod": true,
+      "titleEn": "Global Institute of Manufacturing Technology · Fabrication of Nanostructures for Fuel Cell Electrodes",
+      "agencyEn": "Ministry of Education, Glocal Lab (Consortium)",
+      "piEn": "Dongkyoung Lee"
     },
     {
       "title": "선택적 산소반응을 일으키는 초저백금 연료극 촉매 연구",
@@ -59,7 +74,10 @@
       "role": "실무자",
       "startDate": "2018-08-19",
       "endDate": "2020-10-18",
-      "displayTitle": "선택적 산소 반응을 일으키는 초저백금 연료극 촉매 연구"
+      "displayTitle": "선택적 산소 반응을 일으키는 초저백금 연료극 촉매 연구",
+      "titleEn": "Ultra-Low-Platinum Anode Catalysts for Selective Oxygen Reactions",
+      "agencyEn": "National Research Foundation of Korea, Climate Change Response Technology Development Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "Bi-functional effect 발현 및 Energetics 개선을 통한 AEMFC용 M1/NiM2M3 HOR 촉매 개발",
@@ -69,7 +87,10 @@
       "role": "실무자",
       "startDate": "2018-07-27",
       "endDate": "2023-02-26",
-      "displayTitle": "이중 기능 효과와 에너지 특성 개선을 통한 AEMFC용 M1/NiM2M3 수소 산화 반응(HOR) 촉매 개발"
+      "displayTitle": "이중 기능 효과와 에너지 특성 개선을 통한 AEMFC용 M1/NiM2M3 수소 산화 반응(HOR) 촉매 개발",
+      "titleEn": "M1/NiM2M3 Hydrogen Oxidation Catalysts for AEMFCs through Bifunctional Effects and Improved Reaction Energetics",
+      "agencyEn": "National Research Foundation of Korea, Climate Change Response Technology Development Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "중간체의 흡착세기를 독립적으로 제어할 수 있는 단일금속원자 기반의 촉매소재 합성 및 평가",
@@ -79,7 +100,10 @@
       "role": "실무자",
       "startDate": "2019-07-15",
       "endDate": "2025-06-30",
-      "displayTitle": "중간체의 흡착 세기를 독립적으로 제어할 수 있는 단일 금속 원자 기반 촉매 소재 합성 및 평가"
+      "displayTitle": "중간체의 흡착 세기를 독립적으로 제어할 수 있는 단일 금속 원자 기반 촉매 소재 합성 및 평가",
+      "titleEn": "Synthesis and Evaluation of Single-Atom Metal Catalysts for Independent Control of Intermediate Adsorption Strengths",
+      "agencyEn": "National Research Foundation of Korea, Creative Materials Discovery Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "부하변동 대응형 고활성, 고내구성 수전해 코팅전극 핵심기술 개발",
@@ -89,7 +113,10 @@
       "role": "참여연구원",
       "startDate": "2019-06-20",
       "endDate": "2022-12-31",
-      "displayTitle": "부하 변동 대응형 고활성·고내구성 수전해 코팅 전극 핵심 기술 개발"
+      "displayTitle": "부하 변동 대응형 고활성·고내구성 수전해 코팅 전극 핵심 기술 개발",
+      "titleEn": "Highly Active and Durable Coated Electrodes for Water Electrolysis under Fluctuating Loads",
+      "agencyEn": "National Research Foundation of Korea, Hydrogen Energy Innovation Technology Development Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "금속 촉매-반도체 지지체 간의 Schottky Barrier 제어를 통한 전기화학적 산화/환원 반응 선택성 조절",
@@ -99,7 +126,10 @@
       "role": "실무자",
       "startDate": "2022-03-01",
       "endDate": "2025-02-28",
-      "displayTitle": "금속 촉매와 반도체 지지체 간의 쇼트키 장벽 제어를 통한 전기화학적 산화·환원 반응 선택성 조절"
+      "displayTitle": "금속 촉매와 반도체 지지체 간의 쇼트키 장벽 제어를 통한 전기화학적 산화·환원 반응 선택성 조절",
+      "titleEn": "Controlling Electrochemical Redox Selectivity by Tuning the Schottky Barrier between Metal Catalysts and Semiconductor Supports",
+      "agencyEn": "National Research Foundation of Korea, Mid-Career Researcher Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "중간체의 흡착세기를 독립적으로 제어할 수 있는 단일금속원자 기반의 촉매소재 In-situ 분석",
@@ -109,7 +139,10 @@
       "role": "실무자",
       "startDate": "2019-07-15",
       "endDate": "2025-06-30",
-      "displayTitle": "중간체의 흡착 세기를 독립적으로 제어할 수 있는 단일 금속 원자 기반 촉매 소재의 in situ 분석"
+      "displayTitle": "중간체의 흡착 세기를 독립적으로 제어할 수 있는 단일 금속 원자 기반 촉매 소재의 in situ 분석",
+      "titleEn": "In Situ Analysis of Single-Atom Metal Catalysts for Independent Control of Intermediate Adsorption Strengths",
+      "agencyEn": "National Research Foundation of Korea, Creative Materials Discovery Program",
+      "piEn": "Kug-Seung Lee"
     },
     {
       "title": "차세대 고효율 음이온교환막 수전해 원천기술개발",
@@ -119,7 +152,10 @@
       "role": "참여연구원",
       "startDate": "2024-07-01",
       "endDate": "2029-12-31",
-      "displayTitle": "차세대 고효율 음이온교환막 수전해 원천 기술 개발"
+      "displayTitle": "차세대 고효율 음이온교환막 수전해 원천 기술 개발",
+      "titleEn": "Core Technologies for Next-Generation High-Efficiency Anion Exchange Membrane Water Electrolysis",
+      "agencyEn": "National Research Foundation of Korea, Nano and Material Technology Development Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "구조 및 계면 제어를 통한 PEM 수전해 귀금속 저감 소재 개발",
@@ -129,7 +165,10 @@
       "role": "참여연구원",
       "startDate": "2024-04-01",
       "endDate": "2028-12-31",
-      "displayTitle": "구조 및 계면 제어를 통한 PEM 수전해 귀금속 저감 소재 개발"
+      "displayTitle": "구조 및 계면 제어를 통한 PEM 수전해 귀금속 저감 소재 개발",
+      "titleEn": "Reducing Precious Metal Use in PEM Water Electrolysis through Structural and Interfacial Engineering",
+      "agencyEn": "National Research Foundation of Korea, Nano and Material Technology Development Program",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "부하변동 및 역전류 대응형 차세대 알칼라인 수전해 고활성·고내구성·대면적(2,500cm2) 수소발생 전극 기술개발",
@@ -139,7 +178,10 @@
       "role": "참여연구원",
       "startDate": "2025-04-01",
       "endDate": "2027-12-31",
-      "displayTitle": "부하 변동 및 역전류 대응형 차세대 알칼라인 수전해 고활성·고내구성·대면적(2,500 cm²) 수소 발생 전극 기술 개발"
+      "displayTitle": "부하 변동 및 역전류 대응형 차세대 알칼라인 수전해 고활성·고내구성·대면적(2,500 cm²) 수소 발생 전극 기술 개발",
+      "titleEn": "Highly Active and Durable Large-Area (2,500 cm²) Hydrogen Evolution Electrodes for Next-Generation Alkaline Water Electrolysis under Fluctuating Loads and Reverse Currents",
+      "agencyEn": "National Research Foundation of Korea, Green Hydrogen Technology Independence Project",
+      "piEn": "Yong-Tae Kim"
     },
     {
       "title": "AEMWE 내구성 확보를 위한 핵심 요소기술 개발",
@@ -149,7 +191,10 @@
       "role": "참여연구원",
       "startDate": "2025-04-01",
       "endDate": "2029-12-31",
-      "displayTitle": "AEMWE 내구성 확보를 위한 핵심 요소 기술 개발"
+      "displayTitle": "AEMWE 내구성 확보를 위한 핵심 요소 기술 개발",
+      "titleEn": "Key Technologies for Improving the Durability of Anion Exchange Membrane Water Electrolysis (AEMWE)",
+      "agencyEn": "National Research Foundation of Korea, H2GATHER (R&D)",
+      "piEn": "Yong-Tae Kim"
     }
   ]
 }

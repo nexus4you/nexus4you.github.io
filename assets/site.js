@@ -40,7 +40,7 @@ if (carousel && carousel.querySelectorAll('.slide').length > 1) {
   function syncPlayback() {
     window.clearInterval(timer);
     play.textContent = paused ? '▶' : 'Ⅱ';
-    play.setAttribute('aria-label', paused ? '자동 전환 재생' : '자동 전환 일시정지');
+    play.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
     play.setAttribute('aria-pressed', String(paused));
     if (!paused && !pointerInside && !focusInside && !document.hidden) {
       timer = window.setInterval(() => show(position + 1), 8000);
@@ -87,8 +87,8 @@ if (carousel && carousel.querySelectorAll('.slide').length > 1) {
   syncPlayback();
 }
 
-// Retain bookmarks to the former Research and Publications tabs.
-const sectionNav = document.querySelector('.research-nav, .publication-nav');
+// Retain bookmarks to the former section links.
+const sectionNav = document.querySelector('.research-nav, .publication-nav, .news-nav');
 if (sectionNav) {
   function followSectionHash() {
     const target = [...sectionNav.querySelectorAll('a')].find((a) => a.dataset.section === location.hash.slice(1));
@@ -124,7 +124,7 @@ for (const filter of document.querySelectorAll('[data-publication-filter]')) {
       record.row.hidden = !match;
       visible += Number(match);
     }
-    result.textContent = `${result.dataset.label} ${visible}${result.dataset.unit}`;
+    result.textContent = `${visible} ${result.dataset.label}${visible === 1 ? '' : 's'}`;
     empty.hidden = visible > 0;
   }
 
@@ -164,7 +164,7 @@ if (newsFilter) {
       if (!row.hidden) count++;
     }
     emptyNews.hidden = count > 0;
-    emptyNews.textContent = year ? `${year}년에 등록된 게시글이 없습니다.` : '등록된 게시글이 없습니다.';
+    emptyNews.textContent = year ? `No posts from ${year}.` : 'No posts yet.';
   }
   newsFilter.hidden = false;
   newsFilter.addEventListener('change', filterNews);

@@ -36,7 +36,8 @@
       ],
       "correspondingAuthors": [
         "Yong-Tae Kim"
-      ]
+      ],
+      "frontCover": true
     },
     {
       "title": "Enhancement of the Hydrogen Oxidation Reaction in Alkaline Media via a Bi-functional Effect Using Tantalum as an Oxophilic Agent on NiMo/C",
@@ -108,7 +109,8 @@
         "Yong-Tae Kim"
       ],
       "preview": "/assets/images/paper-sciadv-adi5696.jpg",
-      "cover": "/assets/images/cover-sciadv-adi5696.jpeg"
+      "cover": "/assets/images/cover-sciadv-adi5696.jpeg",
+      "frontCover": true
     },
     {
       "title": "Optimizing the Atomic Structure of Ruthenium Deposited on Pt/C Cathode Catalysts to Enhance Durability of Automotive Fuel Cell",
@@ -184,7 +186,8 @@
         "Yong-Tae Kim"
       ],
       "cover": "/assets/images/cover-d5ee05899f.jpg",
-      "preview": "/assets/images/paper-d5ee05899f.jpg"
+      "preview": "/assets/images/paper-d5ee05899f.jpg",
+      "frontCover": true
     },
     {
       "title": "Asymmetric Ni single-atom sites from bio-MOF-1 enable spin-state modulation for highly efficient CO2 electroreduction",
@@ -300,7 +303,8 @@
         "Yong-Tae Kim"
       ],
       "preview": "/assets/images/paper-s41929-020-0475-4.jpg",
-      "cover": "/assets/images/cover-s41929-020-0475-4.png"
+      "cover": "/assets/images/cover-s41929-020-0475-4.png",
+      "frontCover": true
     },
     {
       "title": "Extremely fast electrochromic supercapacitors based on mesoporous WO3 prepared by an evaporation-induced self-assembly",
